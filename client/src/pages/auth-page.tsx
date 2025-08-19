@@ -166,6 +166,7 @@ export default function AuthPage() {
                                 <Input 
                                   placeholder="First name" 
                                   {...field}
+                                  value={field.value || ""}
                                   data-testid="input-register-first-name"
                                 />
                               </FormControl>
@@ -183,6 +184,7 @@ export default function AuthPage() {
                                 <Input 
                                   placeholder="Last name" 
                                   {...field}
+                                  value={field.value || ""}
                                   data-testid="input-register-last-name"
                                 />
                               </FormControl>

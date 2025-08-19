@@ -80,11 +80,11 @@ export interface IStorage {
   createFile(file: InsertFile): Promise<File>;
   deleteFile(id: string, userId: string): Promise<void>;
 
-  sessionStore: session.SessionStore;
+  sessionStore: session.Store;
 }
 
 export class DatabaseStorage implements IStorage {
-  sessionStore: session.SessionStore;
+  sessionStore: session.Store;
 
   constructor() {
     this.sessionStore = new PostgresSessionStore({ 
@@ -295,16 +295,19 @@ export class DatabaseStorage implements IStorage {
   }
 
   async getFiles(userId: string, folder?: string): Promise<File[]> {
-    let query = db
-      .select()
-      .from(files)
-      .where(eq(files.userId, userId));
-    
     if (folder) {
-      query = query.where(eq(files.folder, folder));
+      return await db
+        .select()
+        .from(files)
+        .where(and(eq(files.userId, userId), eq(files.folder, folder)))
+        .orderBy(desc(files.uploadedAt));
     }
     
-    return await query.orderBy(desc(files.uploadedAt));
+    return await db
+      .select()
+      .from(files)
+      .where(eq(files.userId, userId))
+      .orderBy(desc(files.uploadedAt));
   }
 
   async getFile(id: string, userId: string): Promise<File | undefined> {

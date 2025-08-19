@@ -25,6 +25,7 @@ import {
 } from "lucide-react";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
+import { useAuth } from "@/hooks/use-auth";
 import type { Form, InsertForm } from "@shared/schema";
 
 interface FormField {
@@ -66,6 +67,7 @@ export default function FormBuilder({ form, onClose, onSave }: FormBuilderProps)
   const [selectedField, setSelectedField] = useState<FormField | null>(null);
   const [isPreview, setIsPreview] = useState(false);
   const { toast } = useToast();
+  const { user } = useAuth();
   const queryClient = useQueryClient();
 
   useEffect(() => {
@@ -133,8 +135,11 @@ export default function FormBuilder({ form, onClose, onSave }: FormBuilderProps)
   };
 
   const handleSave = () => {
+    if (!user) return;
+    
     const formPayload: InsertForm = {
       title: formData.title,
+      userId: user.id,
       description: formData.description,
       isPublic: formData.isPublic,
       fields: fields,

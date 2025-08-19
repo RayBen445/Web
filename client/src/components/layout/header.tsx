@@ -84,7 +84,7 @@ export default function Header() {
               <DropdownMenuTrigger asChild data-testid="dropdown-user-menu">
                 <Button variant="ghost" className="flex items-center space-x-2">
                   <Avatar className="h-8 w-8">
-                    <AvatarImage src={user?.avatar} />
+                    <AvatarImage src={user?.avatar || undefined} />
                     <AvatarFallback data-testid="text-user-initials">
                       {user?.firstName?.[0]}{user?.lastName?.[0]}
                     </AvatarFallback>
