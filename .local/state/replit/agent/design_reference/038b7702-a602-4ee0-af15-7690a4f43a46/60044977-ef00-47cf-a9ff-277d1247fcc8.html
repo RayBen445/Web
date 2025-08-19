@@ -1,0 +1,1058 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAIR - Cool Shot Systems</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1976D2',
+                        'primary-dark': '#1565C0',
+                        'primary-light': '#42A5F5',
+                        secondary: '#424242',
+                        accent: '#FF5722',
+                        success: '#4CAF50',
+                        warning: '#FF9800',
+                        error: '#F44336'
+                    },
+                    fontFamily: {
+                        'roboto': ['Roboto', 'sans-serif'],
+                        'open-sans': ['Open Sans', 'sans-serif']
+                    },
+                    boxShadow: {
+                        'material-1': '0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24)',
+                        'material-2': '0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23)',
+                        'material-3': '0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23)',
+                        'material-4': '0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22)'
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body { font-family: 'Roboto', sans-serif; }
+        .page-section { display: none; }
+        .page-section.active { display: block; }
+        .nav-item.active { background-color: #E3F2FD; color: #1976D2; }
+        .ripple-effect { position: relative; overflow: hidden; transform: translate3d(0, 0, 0); }
+        .ripple-effect:after { content: ""; display: block; position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; background-image: radial-gradient(circle, #fff 10%, transparent 10.01%); background-repeat: no-repeat; background-position: 50%; transform: scale(10, 10); opacity: 0; transition: transform .5s, opacity 1s; }
+        .ripple-effect:active:after { transform: scale(0, 0); opacity: .3; transition: 0s; }
+        .browser-tab { @apply bg-gray-100 border-t-2 border-transparent hover:bg-gray-200 cursor-pointer; }
+        .browser-tab.active { @apply bg-white border-primary; }
+    </style>
+</head>
+<body class="bg-gray-50 font-roboto">
+    <!-- @COMPONENT: AppHeader -->
+    <header class="bg-white shadow-material-1 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <!-- Cool Shot Systems Logo -->
+                    <img src="https://files.catbox.moe/kablo5.jpg" alt="Cool Shot Systems Logo" class="h-10 w-auto">
+                    <h1 class="text-xl font-bold text-primary">PAIR</h1>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#" class="nav-item text-gray-700 hover:text-primary px-3 py-2 rounded-md transition-colors" onclick="showPage('dashboard')">Dashboard</a>
+                    <a href="#" class="nav-item text-gray-700 hover:text-primary px-3 py-2 rounded-md transition-colors" onclick="showPage('browser')">Browser</a>
+                    <a href="#" class="nav-item text-gray-700 hover:text-primary px-3 py-2 rounded-md transition-colors" onclick="showPage('forms')">Forms</a>
+                    <a href="#" class="nav-item text-gray-700 hover:text-primary px-3 py-2 rounded-md transition-colors" onclick="showPage('productivity')">Productivity</a>
+                    <a href="#" class="nav-item text-gray-700 hover:text-primary px-3 py-2 rounded-md transition-colors" onclick="showPage('about')">About</a>
+                </nav>
+
+                <div class="flex items-center space-x-4">
+                    <button class="p-2 text-gray-500 hover:text-primary rounded-full hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-search"></i>
+                    </button>
+                    <button class="p-2 text-gray-500 hover:text-primary rounded-full hover:bg-gray-100 transition-colors">
+                        <i class="fas fa-bell"></i>
+                    </button>
+                    <div class="flex items-center space-x-2">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=32&h=32" alt="User Avatar" class="w-8 h-8 rounded-full">
+                        <span class="text-sm font-medium text-gray-700">John Doe</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: AppHeader -->
+
+    <!-- @COMPONENT: AuthModal -->
+    <div id="authModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 hidden">
+        <div class="bg-white rounded-lg shadow-material-4 w-full max-w-md mx-4">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold text-gray-900">Sign In to PAIR</h2>
+                    <button onclick="closeAuthModal()" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                        <input type="email" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your email">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Password</label>
+                        <input type="password" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" placeholder="Enter your password">
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                            <span class="ml-2 text-sm text-gray-600">Remember me</span>
+                        </label>
+                        <a href="#" class="text-sm text-primary hover:text-primary-dark">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="w-full bg-primary text-white py-2 px-4 rounded-md hover:bg-primary-dark transition-colors ripple-effect">
+                        Sign In
+                    </button>
+                </form>
+                
+                <div class="mt-6 text-center">
+                    <p class="text-sm text-gray-600">Don't have an account? <a href="#" class="text-primary hover:text-primary-dark font-medium">Sign up</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: AuthModal -->
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- @COMPONENT: DashboardPage -->
+        <div id="dashboard" class="page-section active">
+            <!-- Hero Section -->
+            <div class="bg-gradient-to-r from-primary to-primary-light text-white rounded-lg shadow-material-2 p-8 mb-8">
+                <div class="flex flex-col md:flex-row items-center justify-between">
+                    <div class="md:w-2/3">
+                        <h1 class="text-4xl font-bold mb-4">Welcome to PAIR</h1>
+                        <p class="text-xl opacity-90 mb-6">Your comprehensive productivity platform with integrated browser, search, and collaboration tools.</p>
+                        <div class="flex space-x-4">
+                            <button onclick="showPage('browser')" class="bg-white text-primary px-6 py-3 rounded-md font-medium hover:bg-gray-100 transition-colors ripple-effect">
+                                Launch Browser
+                            </button>
+                            <button onclick="showPage('forms')" class="border-2 border-white text-white px-6 py-3 rounded-md font-medium hover:bg-white hover:text-primary transition-colors">
+                                Create Form
+                            </button>
+                        </div>
+                    </div>
+                    <!-- Modern workspace illustration -->
+                    <div class="md:w-1/3 mt-6 md:mt-0">
+                        <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" alt="Modern workspace with computer and productivity tools" class="rounded-lg shadow-lg">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-lg shadow-material-1 p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-blue-100 rounded-full">
+                            <i class="fas fa-globe text-blue-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600">Searches Today</p>
+                            <p class="text-2xl font-bold text-gray-900">247</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-material-1 p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-green-100 rounded-full">
+                            <i class="fas fa-bookmark text-green-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600">Bookmarks</p>
+                            <p class="text-2xl font-bold text-gray-900">89</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-material-1 p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-purple-100 rounded-full">
+                            <i class="fas fa-file-alt text-purple-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600">Forms Created</p>
+                            <p class="text-2xl font-bold text-gray-900">12</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-lg shadow-material-1 p-6">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-orange-100 rounded-full">
+                            <i class="fas fa-clock text-orange-600 text-xl"></i>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600">Time Saved</p>
+                            <p class="text-2xl font-bold text-gray-900">4.2h</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity & Quick Access -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                <!-- Recent Activity -->
+                <div class="bg-white rounded-lg shadow-material-1 p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">Recent Activity</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-3 p-3 hover:bg-gray-50 rounded-md">
+                            <i class="fas fa-search text-blue-500"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium">Searched "React best practices"</p>
+                                <p class="text-xs text-gray-500">2 minutes ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 hover:bg-gray-50 rounded-md">
+                            <i class="fas fa-bookmark text-green-500"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium">Bookmarked "MDN Web Docs"</p>
+                                <p class="text-xs text-gray-500">15 minutes ago</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 hover:bg-gray-50 rounded-md">
+                            <i class="fas fa-file-alt text-purple-500"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium">Created form "Customer Feedback"</p>
+                                <p class="text-xs text-gray-500">1 hour ago</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Access -->
+                <div class="bg-white rounded-lg shadow-material-1 p-6">
+                    <h3 class="text-lg font-bold text-gray-900 mb-4">Quick Access</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <button onclick="showPage('browser')" class="p-4 text-left border border-gray-200 rounded-lg hover:border-primary hover:bg-blue-50 transition-colors">
+                            <i class="fas fa-browser text-blue-500 text-xl mb-2"></i>
+                            <p class="font-medium">Browser</p>
+                            <p class="text-xs text-gray-500">Secure browsing</p>
+                        </button>
+                        <button onclick="showPage('password-manager')" class="p-4 text-left border border-gray-200 rounded-lg hover:border-primary hover:bg-blue-50 transition-colors">
+                            <i class="fas fa-key text-green-500 text-xl mb-2"></i>
+                            <p class="font-medium">Passwords</p>
+                            <p class="text-xs text-gray-500">Manage logins</p>
+                        </button>
+                        <button onclick="showPage('forms')" class="p-4 text-left border border-gray-200 rounded-lg hover:border-primary hover:bg-blue-50 transition-colors">
+                            <i class="fas fa-file-alt text-purple-500 text-xl mb-2"></i>
+                            <p class="font-medium">Forms</p>
+                            <p class="text-xs text-gray-500">Create surveys</p>
+                        </button>
+                        <button onclick="showPage('productivity')" class="p-4 text-left border border-gray-200 rounded-lg hover:border-primary hover:bg-blue-50 transition-colors">
+                            <i class="fas fa-tools text-orange-500 text-xl mb-2"></i>
+                            <p class="font-medium">Tools</p>
+                            <p class="text-xs text-gray-500">Productivity suite</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feature Highlights -->
+            <div class="bg-white rounded-lg shadow-material-1 p-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-6">Platform Features</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="text-center">
+                        <!-- Secure browsing visualization -->
+                        <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" alt="Secure browsing with privacy protection" class="rounded-lg mb-4 w-full">
+                        <h4 class="font-bold text-gray-900 mb-2">Secure Browsing</h4>
+                        <p class="text-sm text-gray-600">Chrome-like interface with enhanced privacy and built-in password management.</p>
+                    </div>
+                    <div class="text-center">
+                        <!-- Form creation interface -->
+                        <img src="https://images.unsplash.com/photo-1586953208448-b95a79798f07?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" alt="Form creation interface with drag and drop" class="rounded-lg mb-4 w-full">
+                        <h4 class="font-bold text-gray-900 mb-2">Smart Forms</h4>
+                        <p class="text-sm text-gray-600">Drag-and-drop form builder with advanced validation and response analytics.</p>
+                    </div>
+                    <div class="text-center">
+                        <!-- Productivity tools -->
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" alt="Productivity tools dashboard with charts and analytics" class="rounded-lg mb-4 w-full">
+                        <h4 class="font-bold text-gray-900 mb-2">Productivity Suite</h4>
+                        <p class="text-sm text-gray-600">Integrated text editor, calculator, notes, and file management in one place.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: DashboardPage -->
+
+        <!-- @COMPONENT: BrowserPage -->
+        <div id="browser" class="page-section">
+            <div class="bg-white rounded-lg shadow-material-2 overflow-hidden">
+                <!-- Browser Header -->
+                <div class="bg-gray-100 px-4 py-2 border-b border-gray-200">
+                    <div class="flex items-center space-x-2">
+                        <div class="flex space-x-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                        </div>
+                        <div class="flex-1 flex items-center space-x-2 ml-4">
+                            <button class="p-1 text-gray-500 hover:text-gray-700">
+                                <i class="fas fa-arrow-left"></i>
+                            </button>
+                            <button class="p-1 text-gray-500 hover:text-gray-700">
+                                <i class="fas fa-arrow-right"></i>
+                            </button>
+                            <button class="p-1 text-gray-500 hover:text-gray-700">
+                                <i class="fas fa-redo"></i>
+                            </button>
+                            <div class="flex-1 relative">
+                                <input type="text" value="https://www.example.com" class="w-full px-3 py-1 bg-white border border-gray-300 rounded-md text-sm focus:outline-none focus:ring-2 focus:ring-primary">
+                                <button class="absolute right-2 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                                    <i class="fas fa-star"></i>
+                                </button>
+                            </div>
+                            <button class="p-1 text-gray-500 hover:text-gray-700">
+                                <i class="fas fa-ellipsis-v"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Browser Tabs -->
+                <div class="bg-gray-100 px-4 border-b border-gray-200">
+                    <div class="flex space-x-1">
+                        <div class="browser-tab active px-4 py-2 text-sm font-medium flex items-center space-x-2">
+                            <i class="fas fa-globe text-xs"></i>
+                            <span>New Tab</span>
+                            <button class="text-gray-400 hover:text-gray-600 ml-2">
+                                <i class="fas fa-times text-xs"></i>
+                            </button>
+                        </div>
+                        <button class="p-2 text-gray-500 hover:text-gray-700">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Browser Content -->
+                <div class="p-6 min-h-[500px]">
+                    <!-- Search Interface -->
+                    <div class="max-w-2xl mx-auto">
+                        <div class="text-center mb-8">
+                            <img src="https://files.catbox.moe/kablo5.jpg" alt="Cool Shot Systems Logo" class="h-16 w-auto mx-auto mb-4">
+                            <h2 class="text-2xl font-bold text-gray-900 mb-2">PAIR Search</h2>
+                            <p class="text-gray-600">Powered by Cool Shot Systems</p>
+                        </div>
+                        
+                        <div class="relative mb-6">
+                            <input type="text" placeholder="Search the web..." class="w-full px-4 py-3 text-lg border border-gray-300 rounded-full focus:outline-none focus:ring-2 focus:ring-primary shadow-material-1">
+                            <button class="absolute right-3 top-1/2 transform -translate-y-1/2 bg-primary text-white p-2 rounded-full hover:bg-primary-dark">
+                                <i class="fas fa-search"></i>
+                            </button>
+                        </div>
+
+                        <!-- Quick Search Suggestions -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+                            <button class="p-3 bg-gray-50 rounded-lg hover:bg-gray-100 text-center transition-colors">
+                                <i class="fas fa-newspaper text-blue-500 text-xl mb-2"></i>
+                                <p class="text-sm font-medium">News</p>
+                            </button>
+                            <button class="p-3 bg-gray-50 rounded-lg hover:bg-gray-100 text-center transition-colors">
+                                <i class="fas fa-image text-green-500 text-xl mb-2"></i>
+                                <p class="text-sm font-medium">Images</p>
+                            </button>
+                            <button class="p-3 bg-gray-50 rounded-lg hover:bg-gray-100 text-center transition-colors">
+                                <i class="fas fa-video text-red-500 text-xl mb-2"></i>
+                                <p class="text-sm font-medium">Videos</p>
+                            </button>
+                            <button class="p-3 bg-gray-50 rounded-lg hover:bg-gray-100 text-center transition-colors">
+                                <i class="fas fa-shopping-cart text-purple-500 text-xl mb-2"></i>
+                                <p class="text-sm font-medium">Shopping</p>
+                            </button>
+                        </div>
+
+                        <!-- Recent Searches -->
+                        <div class="bg-white rounded-lg shadow-material-1 p-4">
+                            <h3 class="font-bold text-gray-900 mb-3">Recent Searches</h3>
+                            <div class="space-y-2">
+                                <div class="flex items-center space-x-3 p-2 hover:bg-gray-50 rounded">
+                                    <i class="fas fa-history text-gray-400"></i>
+                                    <span class="text-sm">React best practices</span>
+                                </div>
+                                <div class="flex items-center space-x-3 p-2 hover:bg-gray-50 rounded">
+                                    <i class="fas fa-history text-gray-400"></i>
+                                    <span class="text-sm">JavaScript tutorials</span>
+                                </div>
+                                <div class="flex items-center space-x-3 p-2 hover:bg-gray-50 rounded">
+                                    <i class="fas fa-history text-gray-400"></i>
+                                    <span class="text-sm">Web design trends 2024</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bookmarks & History Section -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+                <!-- Bookmarks -->
+                <div class="bg-white rounded-lg shadow-material-1 p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-gray-900">Bookmarks</h3>
+                        <button class="text-primary hover:text-primary-dark">
+                            <i class="fas fa-plus"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:border-primary">
+                            <img src="https://images.unsplash.com/photo-1461749280684-dccba630e2f6?ixlib=rb-4.0.3&auto=format&fit=crop&w=32&h=32" alt="GitHub favicon" class="w-6 h-6 rounded">
+                            <div class="flex-1">
+                                <p class="font-medium text-sm">GitHub</p>
+                                <p class="text-xs text-gray-500">github.com</p>
+                            </div>
+                            <button class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-star text-yellow-500"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 border border-gray-200 rounded-lg hover:border-primary">
+                            <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=32&h=32" alt="Stack Overflow favicon" class="w-6 h-6 rounded">
+                            <div class="flex-1">
+                                <p class="font-medium text-sm">Stack Overflow</p>
+                                <p class="text-xs text-gray-500">stackoverflow.com</p>
+                            </div>
+                            <button class="text-gray-400 hover:text-gray-600">
+                                <i class="fas fa-star text-yellow-500"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search History -->
+                <div class="bg-white rounded-lg shadow-material-1 p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-bold text-gray-900">Search History</h3>
+                        <button class="text-primary hover:text-primary-dark">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center space-x-3 p-3 hover:bg-gray-50 rounded">
+                            <i class="fas fa-search text-gray-400"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium">React best practices</p>
+                                <p class="text-xs text-gray-500">Today, 2:30 PM</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 hover:bg-gray-50 rounded">
+                            <i class="fas fa-search text-gray-400"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium">JavaScript ES6 features</p>
+                                <p class="text-xs text-gray-500">Today, 1:45 PM</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 p-3 hover:bg-gray-50 rounded">
+                            <i class="fas fa-search text-gray-400"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-medium">CSS Grid layout</p>
+                                <p class="text-xs text-gray-500">Yesterday, 4:20 PM</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: BrowserPage -->
+
+        <!-- @COMPONENT: FormsPage -->
+        <div id="forms" class="page-section">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Form Builder</h1>
+                <p class="text-gray-600">Create beautiful forms with our drag-and-drop interface</p>
+            </div>
+
+            <!-- Form Builder Interface -->
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                <!-- Component Palette -->
+                <div class="bg-white rounded-lg shadow-material-1 p-4">
+                    <h3 class="font-bold text-gray-900 mb-4">Components</h3>
+                    <div class="space-y-2">
+                        <div class="p-3 border border-gray-200 rounded-lg hover:border-primary cursor-grab" draggable="true">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-font text-gray-500"></i>
+                                <span class="text-sm font-medium">Text Input</span>
+                            </div>
+                        </div>
+                        <div class="p-3 border border-gray-200 rounded-lg hover:border-primary cursor-grab" draggable="true">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-align-left text-gray-500"></i>
+                                <span class="text-sm font-medium">Textarea</span>
+                            </div>
+                        </div>
+                        <div class="p-3 border border-gray-200 rounded-lg hover:border-primary cursor-grab" draggable="true">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-list text-gray-500"></i>
+                                <span class="text-sm font-medium">Dropdown</span>
+                            </div>
+                        </div>
+                        <div class="p-3 border border-gray-200 rounded-lg hover:border-primary cursor-grab" draggable="true">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-check-square text-gray-500"></i>
+                                <span class="text-sm font-medium">Checkbox</span>
+                            </div>
+                        </div>
+                        <div class="p-3 border border-gray-200 rounded-lg hover:border-primary cursor-grab" draggable="true">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-dot-circle text-gray-500"></i>
+                                <span class="text-sm font-medium">Radio Button</span>
+                            </div>
+                        </div>
+                        <div class="p-3 border border-gray-200 rounded-lg hover:border-primary cursor-grab" draggable="true">
+                            <div class="flex items-center space-x-2">
+                                <i class="fas fa-calendar text-gray-500"></i>
+                                <span class="text-sm font-medium">Date Picker</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Canvas -->
+                <div class="lg:col-span-2 bg-white rounded-lg shadow-material-1 p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="font-bold text-gray-900">Form Preview</h3>
+                        <div class="flex space-x-2">
+                            <button class="px-3 py-1 text-sm border border-gray-300 rounded hover:bg-gray-50">Preview</button>
+                            <button class="px-3 py-1 text-sm bg-primary text-white rounded hover:bg-primary-dark">Save</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Drop Zone -->
+                    <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 min-h-[400px]">
+                        <div class="space-y-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Full Name *</label>
+                                <input type="text" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Enter your full name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address *</label>
+                                <input type="email" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Enter your email">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Message</label>
+                                <textarea rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary" placeholder="Enter your message"></textarea>
+                            </div>
+                            <div>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                    <span class="ml-2 text-sm text-gray-700">I agree to the terms and conditions</span>
+                                </label>
+                            </div>
+                            <button type="submit" class="bg-primary text-white px-6 py-2 rounded-md hover:bg-primary-dark transition-colors">
+                                Submit Form
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Properties Panel -->
+                <div class="bg-white rounded-lg shadow-material-1 p-4">
+                    <h3 class="font-bold text-gray-900 mb-4">Properties</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Label</label>
+                            <input type="text" value="Full Name" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Placeholder</label>
+                            <input type="text" value="Enter your full name" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                        </div>
+                        <div>
+                            <label class="flex items-center">
+                                <input type="checkbox" checked class="h-4 w-4 text-primary focus:ring-primary border-gray-300 rounded">
+                                <span class="ml-2 text-sm text-gray-700">Required</span>
+                            </label>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Validation</label>
+                            <select class="w-full px-3 py-2 text-sm border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary">
+                                <option>Text</option>
+                                <option>Email</option>
+                                <option>Number</option>
+                                <option>Phone</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Templates -->
+            <div class="mt-8 bg-white rounded-lg shadow-material-1 p-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4">Form Templates</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Contact form template preview -->
+                    <div class="border border-gray-200 rounded-lg p-4 hover:border-primary cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1493612276216-ee3925520721?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" alt="Contact form template preview" class="w-full rounded mb-3">
+                        <h4 class="font-medium text-gray-900 mb-1">Contact Form</h4>
+                        <p class="text-sm text-gray-600">Basic contact form with name, email, and message fields.</p>
+                    </div>
+                    <!-- Survey template preview -->
+                    <div class="border border-gray-200 rounded-lg p-4 hover:border-primary cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" alt="Survey form template with multiple choice questions" class="w-full rounded mb-3">
+                        <h4 class="font-medium text-gray-900 mb-1">Survey Form</h4>
+                        <p class="text-sm text-gray-600">Multi-step survey with various question types and logic.</p>
+                    </div>
+                    <!-- Registration template preview -->
+                    <div class="border border-gray-200 rounded-lg p-4 hover:border-primary cursor-pointer">
+                        <img src="https://images.unsplash.com/photo-1554224155-6726b3ff858f?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&h=200" alt="Registration form template with user information fields" class="w-full rounded mb-3">
+                        <h4 class="font-medium text-gray-900 mb-1">Registration Form</h4>
+                        <p class="text-sm text-gray-600">User registration with profile information and preferences.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: FormsPage -->
+
+        <!-- @COMPONENT: ProductivityPage -->
+        <div id="productivity" class="page-section">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">Productivity Suite</h1>
+                <p class="text-gray-600">Integrated tools to boost your productivity</p>
+            </div>
+
+            <!-- Tool Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Text Editor -->
+                <div class="bg-white rounded-lg shadow-material-1 p-6">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="p-2 bg-blue-100 rounded-lg">
+                            <i class="fas fa-edit text-blue-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">Text Editor</h3>
+                    </div>
+                    <p class="text-gray-600 mb-4">Rich text editor with formatting options and export capabilities.</p>
+                    <button class="w-full bg-primary text-white py-2 px-4 rounded-md hover:bg-primary-dark transition-colors">
+                        Open Editor
+                    </button>
+                </div>
+
+                <!-- Calculator -->
+                <div class="bg-white rounded-lg shadow-material-1 p-6">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="p-2 bg-green-100 rounded-lg">
+                            <i class="fas fa-calculator text-green-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">Calculator</h3>
+                    </div>
+                    <div class="bg-gray-900 text-white p-4 rounded-lg mb-4">
+                        <div class="text-right text-2xl font-mono">123,456.78</div>
+                    </div>
+                    <div class="grid grid-cols-4 gap-2 text-sm">
+                        <button class="bg-gray-200 hover:bg-gray-300 p-2 rounded">C</button>
+                        <button class="bg-gray-200 hover:bg-gray-300 p-2 rounded">±</button>
+                        <button class="bg-gray-200 hover:bg-gray-300 p-2 rounded">%</button>
+                        <button class="bg-orange-500 hover:bg-orange-600 text-white p-2 rounded">÷</button>
+                    </div>
+                </div>
+
+                <!-- Notes -->
+                <div class="bg-white rounded-lg shadow-material-1 p-6">
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="p-2 bg-yellow-100 rounded-lg">
+                            <i class="fas fa-sticky-note text-yellow-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-900">Quick Notes</h3>
+                    </div>
+                    <textarea rows="4" class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-primary text-sm mb-4" placeholder="Write your note here..."></textarea>
+                    <button class="w-full bg-primary text-white py-2 px-4 rounded-md hover:bg-primary-dark transition-colors">
+                        Save Note
+                    </button>
+                </div>
+            </div>
+
+            <!-- File Manager -->
+            <div class="bg-white rounded-lg shadow-material-1 p-6 mb-8">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-bold text-gray-900">File Manager</h3>
+                    <div class="flex space-x-2">
+                        <button class="px-3 py-1 text-sm border border-gray-300 rounded hover:bg-gray-50">
+                            <i class="fas fa-upload mr-1"></i> Upload
+                        </button>
+                        <button class="px-3 py-1 text-sm border border-gray-300 rounded hover:bg-gray-50">
+                            <i class="fas fa-folder-plus mr-1"></i> New Folder
+                        </button>
+                    </div>
+                </div>
+
+                <!-- File Browser -->
+                <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+                    <div class="p-4 border border-gray-200 rounded-lg hover:border-primary cursor-pointer text-center">
+                        <i class="fas fa-folder text-blue-500 text-3xl mb-2"></i>
+                        <p class="text-sm font-medium">Documents</p>
+                        <p class="text-xs text-gray-500">15 files</p>
+                    </div>
+                    <div class="p-4 border border-gray-200 rounded-lg hover:border-primary cursor-pointer text-center">
+                        <i class="fas fa-folder text-blue-500 text-3xl mb-2"></i>
+                        <p class="text-sm font-medium">Images</p>
+                        <p class="text-xs text-gray-500">8 files</p>
+                    </div>
+                    <div class="p-4 border border-gray-200 rounded-lg hover:border-primary cursor-pointer text-center">
+                        <i class="fas fa-file-pdf text-red-500 text-3xl mb-2"></i>
+                        <p class="text-sm font-medium">Report.pdf</p>
+                        <p class="text-xs text-gray-500">2.5 MB</p>
+                    </div>
+                    <div class="p-4 border border-gray-200 rounded-lg hover:border-primary cursor-pointer text-center">
+                        <i class="fas fa-file-word text-blue-500 text-3xl mb-2"></i>
+                        <p class="text-sm font-medium">Proposal.docx</p>
+                        <p class="text-xs text-gray-500">1.2 MB</p>
+                    </div>
+                    <div class="p-4 border border-gray-200 rounded-lg hover:border-primary cursor-pointer text-center">
+                        <i class="fas fa-file-excel text-green-500 text-3xl mb-2"></i>
+                        <p class="text-sm font-medium">Budget.xlsx</p>
+                        <p class="text-xs text-gray-500">580 KB</p>
+                    </div>
+                    <div class="p-4 border border-gray-200 rounded-lg hover:border-primary cursor-pointer text-center">
+                        <i class="fas fa-image text-purple-500 text-3xl mb-2"></i>
+                        <p class="text-sm font-medium">Logo.png</p>
+                        <p class="text-xs text-gray-500">245 KB</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Documents -->
+            <div class="bg-white rounded-lg shadow-material-1 p-6">
+                <h3 class="text-lg font-bold text-gray-900 mb-4">Recent Documents</h3>
+                <div class="space-y-3">
+                    <div class="flex items-center space-x-4 p-3 border border-gray-200 rounded-lg hover:border-primary">
+                        <i class="fas fa-file-alt text-blue-500 text-xl"></i>
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-900">Project Proposal Draft</p>
+                            <p class="text-sm text-gray-500">Modified 2 hours ago</p>
+                        </div>
+                        <button class="text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-4 p-3 border border-gray-200 rounded-lg hover:border-primary">
+                        <i class="fas fa-file-powerpoint text-red-500 text-xl"></i>
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-900">Q4 Presentation</p>
+                            <p class="text-sm text-gray-500">Modified yesterday</p>
+                        </div>
+                        <button class="text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                    <div class="flex items-center space-x-4 p-3 border border-gray-200 rounded-lg hover:border-primary">
+                        <i class="fas fa-file-code text-green-500 text-xl"></i>
+                        <div class="flex-1">
+                            <p class="font-medium text-gray-900">API Documentation</p>
+                            <p class="text-sm text-gray-500">Modified 3 days ago</p>
+                        </div>
+                        <button class="text-gray-400 hover:text-gray-600">
+                            <i class="fas fa-ellipsis-v"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: ProductivityPage -->
+
+        <!-- @COMPONENT: AboutPage -->
+        <div id="about" class="page-section">
+            <div class="mb-8">
+                <h1 class="text-3xl font-bold text-gray-900 mb-2">About</h1>
+                <p class="text-gray-600">Learn more about Cool Shot Systems and our CEO</p>
+            </div>
+
+            <!-- Company Section -->
+            <div class="bg-white rounded-lg shadow-material-1 p-8 mb-8">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <img src="https://files.catbox.moe/kablo5.jpg" alt="Cool Shot Systems Logo" class="h-24 w-auto mb-6">
+                        <h2 class="text-2xl font-bold text-gray-900 mb-4">Cool Shot Systems</h2>
+                        <p class="text-gray-600 mb-6">
+                            Cool Shot Systems is a cutting-edge technology company dedicated to creating innovative software solutions 
+                            that empower businesses and individuals to achieve more. Founded with a vision to revolutionize the way 
+                            people interact with technology, we specialize in developing comprehensive platforms that combine productivity, 
+                            security, and user experience.
+                        </p>
+                        <p class="text-gray-600 mb-6">
+                            Our flagship product, PAIR, represents our commitment to creating unified digital experiences that bring 
+                            together essential tools like secure browsing, form creation, password management, and productivity suites 
+                            into one seamless platform.
+                        </p>
+                        <div class="grid grid-cols-3 gap-4 text-center">
+                            <div>
+                                <p class="text-2xl font-bold text-primary">500+</p>
+                                <p class="text-sm text-gray-600">Happy Clients</p>
+                            </div>
+                            <div>
+                                <p class="text-2xl font-bold text-primary">50+</p>
+                                <p class="text-sm text-gray-600">Projects Completed</p>
+                            </div>
+                            <div>
+                                <p class="text-2xl font-bold text-primary">24/7</p>
+                                <p class="text-sm text-gray-600">Support</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <!-- Modern office space -->
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" alt="Modern office space with computers and collaborative workspace" class="rounded-lg shadow-lg w-full">
+                    </div>
+                </div>
+            </div>
+
+            <!-- CEO Profile -->
+            <div class="bg-white rounded-lg shadow-material-1 p-8 mb-8">
+                <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Meet Our CEO</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                    <div class="text-center lg:text-left">
+                        <img src="https://files.catbox.moe/172avo.jpg" alt="Heritage Oladoye - CEO of Cool Shot Systems" class="w-48 h-48 rounded-full mx-auto lg:mx-0 mb-6 shadow-lg object-cover">
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Heritage Oladoye</h3>
+                        <p class="text-primary font-medium mb-4">Chief Executive Officer & Founder</p>
+                        <p class="text-gray-600 mb-4">
+                            Heritage Oladoye is the visionary founder and CEO of Cool Shot Systems. With over a decade of experience 
+                            in software development and technology leadership, Heritage has been instrumental in shaping the company's 
+                            direction and driving innovation in the digital space.
+                        </p>
+                        <p class="text-gray-600 mb-4">
+                            Under his leadership, Cool Shot Systems has grown from a small startup to a recognized technology company, 
+                            serving clients across multiple industries. Heritage's commitment to excellence and user-centric design 
+                            principles has been the driving force behind the development of PAIR and other innovative solutions.
+                        </p>
+                        <p class="text-gray-600 mb-6">
+                            Heritage holds a degree in Computer Science and is passionate about leveraging technology to solve 
+                            real-world problems and improve people's digital experiences.
+                        </p>
+                        <div class="flex space-x-4">
+                            <a href="mailto:oladoyeheritage445@gmail.com" class="flex items-center space-x-2 text-primary hover:text-primary-dark">
+                                <i class="fas fa-envelope"></i>
+                                <span>Email</span>
+                            </a>
+                            <a href="https://wa.me/2348075614248" class="flex items-center space-x-2 text-green-600 hover:text-green-700">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                            <a href="https://t.me/2348075614248" class="flex items-center space-x-2 text-blue-500 hover:text-blue-600">
+                                <i class="fab fa-telegram"></i>
+                                <span>Telegram</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mission & Values -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg shadow-material-1 p-6 text-center">
+                    <div class="p-3 bg-blue-100 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-bullseye text-blue-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-3">Our Mission</h3>
+                    <p class="text-gray-600">To create innovative technology solutions that empower individuals and businesses to achieve their full potential through seamless digital experiences.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-material-1 p-6 text-center">
+                    <div class="p-3 bg-green-100 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-eye text-green-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-3">Our Vision</h3>
+                    <p class="text-gray-600">To be the leading provider of integrated software platforms that transform how people work, collaborate, and connect in the digital age.</p>
+                </div>
+                <div class="bg-white rounded-lg shadow-material-1 p-6 text-center">
+                    <div class="p-3 bg-purple-100 rounded-full w-16 h-16 mx-auto mb-4 flex items-center justify-center">
+                        <i class="fas fa-heart text-purple-600 text-2xl"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-3">Our Values</h3>
+                    <p class="text-gray-600">Innovation, integrity, user-centricity, and excellence drive everything we do. We believe in creating technology that makes a positive impact.</p>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: AboutPage -->
+
+    </main>
+
+    <!-- @COMPONENT: Footer -->
+    <footer class="bg-gray-900 text-white mt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Company Info -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-4 mb-4">
+                        <img src="https://files.catbox.moe/kablo5.jpg" alt="Cool Shot Systems Logo" class="h-10 w-auto">
+                        <h3 class="text-xl font-bold">Cool Shot Systems</h3>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        Empowering businesses and individuals through innovative technology solutions. 
+                        PAIR combines productivity, security, and user experience in one platform.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-linkedin text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fab fa-github text-xl"></i>
+                        </a>
+                        <a href="mailto:oladoyeheritage445@gmail.com" class="text-gray-400 hover:text-white transition-colors">
+                            <i class="fas fa-envelope text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" onclick="showPage('dashboard')" class="text-gray-400 hover:text-white transition-colors">Dashboard</a></li>
+                        <li><a href="#" onclick="showPage('browser')" class="text-gray-400 hover:text-white transition-colors">Browser</a></li>
+                        <li><a href="#" onclick="showPage('forms')" class="text-gray-400 hover:text-white transition-colors">Forms</a></li>
+                        <li><a href="#" onclick="showPage('productivity')" class="text-gray-400 hover:text-white transition-colors">Productivity</a></li>
+                        <li><a href="#" onclick="showPage('about')" class="text-gray-400 hover:text-white transition-colors">About</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact & Support -->
+                <div>
+                    <h4 class="text-lg font-semibold mb-4">Contact & Support</h4>
+                    <ul class="space-y-2">
+                        <li>
+                            <a href="mailto:oladoyeheritage445@gmail.com" class="text-gray-400 hover:text-white transition-colors flex items-center space-x-2">
+                                <i class="fas fa-envelope"></i>
+                                <span>Email Support</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://wa.me/2348075614248" class="text-gray-400 hover:text-white transition-colors flex items-center space-x-2">
+                                <i class="fab fa-whatsapp"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="https://t.me/2348075614248" class="text-gray-400 hover:text-white transition-colors flex items-center space-x-2">
+                                <i class="fab fa-telegram"></i>
+                                <span>Telegram</span>
+                            </a>
+                        </li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Documentation</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400">&copy; 2024 Cool Shot Systems. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Cookies</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        // TODO: Implement full application logic, API integrations, and state management
+        
+        (function() {
+            // Page Navigation
+            function showPage(pageId) {
+                // Hide all pages
+                const pages = document.querySelectorAll('.page-section');
+                pages.forEach(page => page.classList.remove('active'));
+                
+                // Show selected page
+                const targetPage = document.getElementById(pageId);
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                }
+                
+                // Update navigation active state
+                const navItems = document.querySelectorAll('.nav-item');
+                navItems.forEach(item => item.classList.remove('active'));
+                
+                // Find and activate corresponding nav item
+                const activeNav = Array.from(navItems).find(item => 
+                    item.getAttribute('onclick') && item.getAttribute('onclick').includes(pageId)
+                );
+                if (activeNav) {
+                    activeNav.classList.add('active');
+                }
+            }
+            
+            // Auth Modal Functions
+            function openAuthModal() {
+                document.getElementById('authModal').classList.remove('hidden');
+            }
+            
+            function closeAuthModal() {
+                document.getElementById('authModal').classList.add('hidden');
+            }
+            
+            // Material Design Ripple Effect
+            function addRippleEffect() {
+                const buttons = document.querySelectorAll('.ripple-effect');
+                buttons.forEach(button => {
+                    button.addEventListener('click', function(e) {
+                        const ripple = document.createElement('span');
+                        const rect = this.getBoundingClientRect();
+                        const size = Math.max(rect.width, rect.height);
+                        const x = e.clientX - rect.left - size / 2;
+                        const y = e.clientY - rect.top - size / 2;
+                        
+                        ripple.style.cssText = `
+                            position: absolute;
+                            width: ${size}px;
+                            height: ${size}px;
+                            left: ${x}px;
+                            top: ${y}px;
+                            background: rgba(255,255,255,0.3);
+                            border-radius: 50%;
+                            transform: scale(0);
+                            animation: ripple 0.6s linear;
+                            pointer-events: none;
+                        `;
+                        
+                        this.appendChild(ripple);
+                        
+                        setTimeout(() => {
+                            ripple.remove();
+                        }, 600);
+                    });
+                });
+            }
+            
+            // Initialize functions
+            window.showPage = showPage;
+            window.openAuthModal = openAuthModal;
+            window.closeAuthModal = closeAuthModal;
+            
+            // Add CSS for ripple animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes ripple {
+                    to {
+                        transform: scale(4);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+            
+            // Initialize ripple effects
+            addRippleEffect();
+            
+            // Form drag and drop simulation
+            const dragElements = document.querySelectorAll('[draggable="true"]');
+            dragElements.forEach(element => {
+                element.addEventListener('dragstart', function(e) {
+                    e.dataTransfer.setData('text/plain', this.textContent);
+                });
+            });
+            
+        })();
+    </script>
+</body>
+</html>

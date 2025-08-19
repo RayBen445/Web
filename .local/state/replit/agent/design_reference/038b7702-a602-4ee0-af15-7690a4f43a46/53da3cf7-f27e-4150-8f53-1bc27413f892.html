@@ -1,0 +1,734 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pair - Unified Web Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'roboto': ['Roboto', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#E3F2FD',
+                            100: '#BBDEFB',
+                            500: '#1976D2',
+                            600: '#1565C0',
+                            700: '#0D47A1'
+                        },
+                        secondary: {
+                            500: '#00796B',
+                            600: '#00695C'
+                        },
+                        surface: '#FFFFFF',
+                        background: '#F5F5F5',
+                        textPrimary: '#212121',
+                        textSecondary: '#757575'
+                    },
+                    boxShadow: {
+                        'material-1': '0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24)',
+                        'material-2': '0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23)',
+                        'material-3': '0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23)'
+                    }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="font-roboto bg-background text-textPrimary">
+
+    <!-- @COMPONENT: AppHeader -->
+    <header class="bg-surface shadow-material-1 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <div class="w-8 h-8 bg-primary-500 rounded-full flex items-center justify-center">
+                            <span class="material-icons text-white text-lg">link</span>
+                        </div>
+                        <h1 class="ml-3 text-xl font-medium text-textPrimary">Pair</h1>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <button data-tab="dashboard" class="tab-button active text-primary-500 hover:text-primary-600 px-3 py-2 text-sm font-medium">
+                        Dashboard
+                    </button>
+                    <button data-tab="search" class="tab-button text-textSecondary hover:text-primary-500 px-3 py-2 text-sm font-medium">
+                        Search
+                    </button>
+                    <button data-tab="browser" class="tab-button text-textSecondary hover:text-primary-500 px-3 py-2 text-sm font-medium">
+                        Browser
+                    </button>
+                    <button data-tab="productivity" class="tab-button text-textSecondary hover:text-primary-500 px-3 py-2 text-sm font-medium">
+                        Productivity
+                    </button>
+                    <button data-tab="files" class="tab-button text-textSecondary hover:text-primary-500 px-3 py-2 text-sm font-medium">
+                        Files
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="text-textSecondary hover:text-primary-500 p-2">
+                        <span class="material-icons">menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-menu" class="md:hidden hidden bg-surface border-t">
+            <div class="px-2 pt-2 pb-3 space-y-1">
+                <button data-tab="dashboard" class="mobile-tab-button active block w-full text-left px-3 py-2 text-base font-medium text-primary-500">
+                    Dashboard
+                </button>
+                <button data-tab="search" class="mobile-tab-button block w-full text-left px-3 py-2 text-base font-medium text-textSecondary">
+                    Search
+                </button>
+                <button data-tab="browser" class="mobile-tab-button block w-full text-left px-3 py-2 text-base font-medium text-textSecondary">
+                    Browser
+                </button>
+                <button data-tab="productivity" class="mobile-tab-button block w-full text-left px-3 py-2 text-base font-medium text-textSecondary">
+                    Productivity
+                </button>
+                <button data-tab="files" class="mobile-tab-button block w-full text-left px-3 py-2 text-base font-medium text-textSecondary">
+                    Files
+                </button>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: AppHeader -->
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- @COMPONENT: DashboardTab -->
+        <div id="dashboard-tab" class="tab-content">
+            <!-- Welcome Section -->
+            <div class="bg-surface rounded-lg shadow-material-1 p-6 mb-6">
+                <h2 class="text-2xl font-medium text-textPrimary mb-2">Welcome to Pair</h2>
+                <p class="text-textSecondary">Your unified web platform for search, browsing, and productivity.</p>
+            </div>
+
+            <!-- Quick Access Tools -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+                <!-- Search Tool -->
+                <div class="bg-surface rounded-lg shadow-material-1 p-6 hover:shadow-material-2 transition-shadow cursor-pointer" data-navigate="search">
+                    <div class="w-12 h-12 bg-primary-100 rounded-lg flex items-center justify-center mb-4">
+                        <span class="material-icons text-primary-500">search</span>
+                    </div>
+                    <h3 class="text-lg font-medium text-textPrimary mb-2">Search</h3>
+                    <p class="text-textSecondary text-sm">Integrated search across multiple engines</p>
+                </div>
+
+                <!-- Browser Tool -->
+                <div class="bg-surface rounded-lg shadow-material-1 p-6 hover:shadow-material-2 transition-shadow cursor-pointer" data-navigate="browser">
+                    <div class="w-12 h-12 bg-secondary-100 rounded-lg flex items-center justify-center mb-4">
+                        <span class="material-icons text-secondary-500">language</span>
+                    </div>
+                    <h3 class="text-lg font-medium text-textPrimary mb-2">Browser</h3>
+                    <p class="text-textSecondary text-sm">Browse websites with our integrated viewer</p>
+                </div>
+
+                <!-- Text Editor Tool -->
+                <div class="bg-surface rounded-lg shadow-material-1 p-6 hover:shadow-material-2 transition-shadow cursor-pointer" data-navigate="productivity">
+                    <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                        <span class="material-icons text-green-600">edit</span>
+                    </div>
+                    <h3 class="text-lg font-medium text-textPrimary mb-2">Text Editor</h3>
+                    <p class="text-textSecondary text-sm">Create and edit documents</p>
+                </div>
+
+                <!-- Calculator Tool -->
+                <div class="bg-surface rounded-lg shadow-material-1 p-6 hover:shadow-material-2 transition-shadow cursor-pointer" data-navigate="productivity">
+                    <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
+                        <span class="material-icons text-orange-600">calculate</span>
+                    </div>
+                    <h3 class="text-lg font-medium text-textPrimary mb-2">Calculator</h3>
+                    <p class="text-textSecondary text-sm">Basic and scientific calculations</p>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Search History -->
+                <div class="bg-surface rounded-lg shadow-material-1 p-6">
+                    <h3 class="text-lg font-medium text-textPrimary mb-4">Recent Searches</h3>
+                    <div class="space-y-3">
+                        <!-- @MAP: searchHistory.map(search => ( -->
+                        <div class="flex items-center justify-between p-3 bg-background rounded hover:bg-gray-100 transition-colors" data-mock="true">
+                            <div class="flex items-center">
+                                <span class="material-icons text-textSecondary mr-3">history</span>
+                                <span class="text-textPrimary" data-bind="search.query">How to build web applications</span>
+                            </div>
+                            <span class="text-textSecondary text-sm" data-bind="search.timestamp">2 hours ago</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-background rounded hover:bg-gray-100 transition-colors" data-mock="true">
+                            <div class="flex items-center">
+                                <span class="material-icons text-textSecondary mr-3">history</span>
+                                <span class="text-textPrimary" data-bind="search.query">Material Design guidelines</span>
+                            </div>
+                            <span class="text-textSecondary text-sm" data-bind="search.timestamp">1 day ago</span>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-background rounded hover:bg-gray-100 transition-colors" data-mock="true">
+                            <div class="flex items-center">
+                                <span class="material-icons text-textSecondary mr-3">history</span>
+                                <span class="text-textPrimary" data-bind="search.query">JavaScript frameworks comparison</span>
+                            </div>
+                            <span class="text-textSecondary text-sm" data-bind="search.timestamp">3 days ago</span>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+
+                <!-- Bookmarks -->
+                <div class="bg-surface rounded-lg shadow-material-1 p-6">
+                    <h3 class="text-lg font-medium text-textPrimary mb-4">Bookmarks</h3>
+                    <div class="space-y-3">
+                        <!-- @MAP: bookmarks.map(bookmark => ( -->
+                        <div class="flex items-center justify-between p-3 bg-background rounded hover:bg-gray-100 transition-colors" data-mock="true">
+                            <div class="flex items-center">
+                                <span class="material-icons text-textSecondary mr-3">bookmark</span>
+                                <div>
+                                    <div class="text-textPrimary font-medium" data-bind="bookmark.title">Google Material Design</div>
+                                    <div class="text-textSecondary text-sm" data-bind="bookmark.url">material.io</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-background rounded hover:bg-gray-100 transition-colors" data-mock="true">
+                            <div class="flex items-center">
+                                <span class="material-icons text-textSecondary mr-3">bookmark</span>
+                                <div>
+                                    <div class="text-textPrimary font-medium" data-bind="bookmark.title">MDN Web Docs</div>
+                                    <div class="text-textSecondary text-sm" data-bind="bookmark.url">developer.mozilla.org</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between p-3 bg-background rounded hover:bg-gray-100 transition-colors" data-mock="true">
+                            <div class="flex items-center">
+                                <span class="material-icons text-textSecondary mr-3">bookmark</span>
+                                <div>
+                                    <div class="text-textPrimary font-medium" data-bind="bookmark.title">GitHub</div>
+                                    <div class="text-textSecondary text-sm" data-bind="bookmark.url">github.com</div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: DashboardTab -->
+
+        <!-- @COMPONENT: SearchTab -->
+        <div id="search-tab" class="tab-content hidden">
+            <!-- Search Interface -->
+            <div class="bg-surface rounded-lg shadow-material-1 p-6 mb-6">
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <div class="flex-1">
+                        <div class="relative">
+                            <span class="material-icons absolute left-3 top-1/2 transform -translate-y-1/2 text-textSecondary">search</span>
+                            <input type="text" placeholder="Search the web..." 
+                                   class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent"
+                                   data-implementation="Connect to search API">
+                        </div>
+                    </div>
+                    <button class="bg-primary-500 hover:bg-primary-600 text-white px-6 py-3 rounded-lg font-medium transition-colors"
+                            data-event="click:handleSearch">
+                        Search
+                    </button>
+                </div>
+                
+                <!-- Search Filters -->
+                <div class="flex flex-wrap gap-2 mt-4">
+                    <button class="search-filter-button active px-3 py-1 rounded-full text-sm bg-primary-100 text-primary-700">All</button>
+                    <button class="search-filter-button px-3 py-1 rounded-full text-sm bg-gray-100 text-textSecondary hover:bg-gray-200">Images</button>
+                    <button class="search-filter-button px-3 py-1 rounded-full text-sm bg-gray-100 text-textSecondary hover:bg-gray-200">Videos</button>
+                    <button class="search-filter-button px-3 py-1 rounded-full text-sm bg-gray-100 text-textSecondary hover:bg-gray-200">News</button>
+                </div>
+            </div>
+
+            <!-- Search Results -->
+            <div class="space-y-4">
+                <!-- @MAP: searchResults.map(result => ( -->
+                <div class="bg-surface rounded-lg shadow-material-1 p-6 hover:shadow-material-2 transition-shadow" data-mock="true">
+                    <h3 class="text-lg font-medium text-primary-500 hover:text-primary-600 cursor-pointer mb-2" data-bind="result.title">
+                        Building Modern Web Applications with React
+                    </h3>
+                    <p class="text-green-600 text-sm mb-2" data-bind="result.url">https://example.com/react-guide</p>
+                    <p class="text-textPrimary mb-3" data-bind="result.description">
+                        A comprehensive guide to building modern web applications using React, covering components, state management, routing, and best practices for scalable development.
+                    </p>
+                    <div class="flex items-center text-textSecondary text-sm">
+                        <span class="material-icons mr-1 text-sm">access_time</span>
+                        <span data-bind="result.publishDate">2 days ago</span>
+                    </div>
+                </div>
+                
+                <div class="bg-surface rounded-lg shadow-material-1 p-6 hover:shadow-material-2 transition-shadow" data-mock="true">
+                    <h3 class="text-lg font-medium text-primary-500 hover:text-primary-600 cursor-pointer mb-2" data-bind="result.title">
+                        Material Design System Guidelines
+                    </h3>
+                    <p class="text-green-600 text-sm mb-2" data-bind="result.url">https://material.io/design</p>
+                    <p class="text-textPrimary mb-3" data-bind="result.description">
+                        Official Material Design guidelines from Google, providing comprehensive design principles, components, and patterns for creating intuitive user interfaces.
+                    </p>
+                    <div class="flex items-center text-textSecondary text-sm">
+                        <span class="material-icons mr-1 text-sm">access_time</span>
+                        <span data-bind="result.publishDate">1 week ago</span>
+                    </div>
+                </div>
+
+                <div class="bg-surface rounded-lg shadow-material-1 p-6 hover:shadow-material-2 transition-shadow" data-mock="true">
+                    <h3 class="text-lg font-medium text-primary-500 hover:text-primary-600 cursor-pointer mb-2" data-bind="result.title">
+                        JavaScript Performance Optimization Techniques
+                    </h3>
+                    <p class="text-green-600 text-sm mb-2" data-bind="result.url">https://example.com/js-performance</p>
+                    <p class="text-textPrimary mb-3" data-bind="result.description">
+                        Learn advanced techniques for optimizing JavaScript performance, including code splitting, lazy loading, memoization, and efficient DOM manipulation strategies.
+                    </p>
+                    <div class="flex items-center text-textSecondary text-sm">
+                        <span class="material-icons mr-1 text-sm">access_time</span>
+                        <span data-bind="result.publishDate">5 days ago</span>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+
+            <!-- Pagination -->
+            <div class="flex justify-center mt-8">
+                <div class="flex items-center space-x-2">
+                    <button class="p-2 text-textSecondary hover:text-primary-500 disabled:opacity-50" disabled>
+                        <span class="material-icons">chevron_left</span>
+                    </button>
+                    <button class="px-3 py-2 bg-primary-500 text-white rounded">1</button>
+                    <button class="px-3 py-2 text-textSecondary hover:text-primary-500">2</button>
+                    <button class="px-3 py-2 text-textSecondary hover:text-primary-500">3</button>
+                    <span class="px-3 py-2 text-textSecondary">...</span>
+                    <button class="px-3 py-2 text-textSecondary hover:text-primary-500">10</button>
+                    <button class="p-2 text-textSecondary hover:text-primary-500">
+                        <span class="material-icons">chevron_right</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: SearchTab -->
+
+        <!-- @COMPONENT: BrowserTab -->
+        <div id="browser-tab" class="tab-content hidden">
+            <!-- Browser Controls -->
+            <div class="bg-surface rounded-lg shadow-material-1 p-4 mb-6">
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2">
+                        <button class="p-2 text-textSecondary hover:text-primary-500 disabled:opacity-50" disabled>
+                            <span class="material-icons">arrow_back</span>
+                        </button>
+                        <button class="p-2 text-textSecondary hover:text-primary-500 disabled:opacity-50" disabled>
+                            <span class="material-icons">arrow_forward</span>
+                        </button>
+                        <button class="p-2 text-textSecondary hover:text-primary-500">
+                            <span class="material-icons">refresh</span>
+                        </button>
+                    </div>
+                    
+                    <div class="flex-1">
+                        <div class="relative">
+                            <span class="material-icons absolute left-3 top-1/2 transform -translate-y-1/2 text-textSecondary">language</span>
+                            <input type="url" placeholder="Enter URL or search..." 
+                                   value="https://example.com" 
+                                   class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent">
+                        </div>
+                    </div>
+                    
+                    <button class="p-2 text-textSecondary hover:text-secondary-500">
+                        <span class="material-icons">bookmark_border</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Browser Viewport -->
+            <div class="bg-surface rounded-lg shadow-material-1 overflow-hidden">
+                <div class="bg-gray-100 p-4 border-b">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                        </div>
+                        <span class="text-textSecondary text-sm">https://example.com</span>
+                        <div class="w-16"></div>
+                    </div>
+                </div>
+                
+                <!-- Mock Website Content -->
+                <div class="p-8 min-h-[500px] bg-white" data-implementation="Replace with iframe for real website content">
+                    <div class="max-w-4xl mx-auto">
+                        <h1 class="text-3xl font-bold text-gray-900 mb-6">Example Website</h1>
+                        <p class="text-gray-600 mb-4">This is a mock representation of website content. In the actual implementation, this would be an iframe displaying the requested website.</p>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                            <div class="border border-gray-200 rounded-lg p-6">
+                                <h3 class="text-lg font-semibold mb-3">Article 1</h3>
+                                <p class="text-gray-600">Sample article content would appear here...</p>
+                            </div>
+                            <div class="border border-gray-200 rounded-lg p-6">
+                                <h3 class="text-lg font-semibold mb-3">Article 2</h3>
+                                <p class="text-gray-600">More sample content would be displayed...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: BrowserTab -->
+
+        <!-- @COMPONENT: ProductivityTab -->
+        <div id="productivity-tab" class="tab-content hidden">
+            <!-- Productivity Tools Tabs -->
+            <div class="bg-surface rounded-lg shadow-material-1 mb-6">
+                <div class="border-b">
+                    <nav class="flex space-x-8 px-6">
+                        <button class="productivity-tab-button active py-4 text-sm font-medium text-primary-500 border-b-2 border-primary-500" data-tool="editor">
+                            Text Editor
+                        </button>
+                        <button class="productivity-tab-button py-4 text-sm font-medium text-textSecondary hover:text-primary-500" data-tool="calculator">
+                            Calculator
+                        </button>
+                        <button class="productivity-tab-button py-4 text-sm font-medium text-textSecondary hover:text-primary-500" data-tool="notes">
+                            Notes
+                        </button>
+                    </nav>
+                </div>
+
+                <!-- Text Editor Tool -->
+                <div id="editor-tool" class="productivity-tool p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-medium text-textPrimary">Text Editor</h3>
+                        <div class="flex items-center space-x-2">
+                            <button class="px-3 py-1 text-sm text-textSecondary hover:text-primary-500 border border-gray-300 rounded">
+                                <span class="material-icons text-sm mr-1">save</span>
+                                Save
+                            </button>
+                            <button class="px-3 py-1 text-sm text-textSecondary hover:text-primary-500 border border-gray-300 rounded">
+                                <span class="material-icons text-sm mr-1">download</span>
+                                Export
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Editor Toolbar -->
+                    <div class="flex items-center space-x-2 mb-4 p-2 bg-background rounded">
+                        <button class="p-2 text-textSecondary hover:text-primary-500 rounded">
+                            <span class="material-icons text-sm">format_bold</span>
+                        </button>
+                        <button class="p-2 text-textSecondary hover:text-primary-500 rounded">
+                            <span class="material-icons text-sm">format_italic</span>
+                        </button>
+                        <button class="p-2 text-textSecondary hover:text-primary-500 rounded">
+                            <span class="material-icons text-sm">format_underlined</span>
+                        </button>
+                        <div class="w-px h-6 bg-gray-300"></div>
+                        <button class="p-2 text-textSecondary hover:text-primary-500 rounded">
+                            <span class="material-icons text-sm">format_list_bulleted</span>
+                        </button>
+                        <button class="p-2 text-textSecondary hover:text-primary-500 rounded">
+                            <span class="material-icons text-sm">format_list_numbered</span>
+                        </button>
+                    </div>
+                    
+                    <textarea class="w-full h-96 p-4 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500 focus:border-transparent resize-none" 
+                              placeholder="Start typing your document..." 
+                              data-implementation="Implement rich text editor functionality">Welcome to the Pair Text Editor!
+
+This is a simple text editor that allows you to create and edit documents. You can use the toolbar above to format your text with bold, italic, underline, and list formatting.
+
+Key features:
+• Real-time editing
+• Document saving
+• Export capabilities
+• Rich text formatting
+
+Start creating your content here...</textarea>
+                </div>
+
+                <!-- Calculator Tool -->
+                <div id="calculator-tool" class="productivity-tool hidden p-6">
+                    <h3 class="text-lg font-medium text-textPrimary mb-4">Calculator</h3>
+                    
+                    <div class="max-w-sm mx-auto">
+                        <!-- Calculator Display -->
+                        <div class="bg-gray-900 rounded-t-lg p-4">
+                            <div class="text-right text-white text-2xl font-mono" id="calculator-display" data-mock="true">0</div>
+                        </div>
+                        
+                        <!-- Calculator Buttons -->
+                        <div class="grid grid-cols-4 gap-1 bg-gray-100 p-2 rounded-b-lg">
+                            <button class="calculator-btn bg-gray-300 hover:bg-gray-400 p-4 text-lg font-medium rounded" data-action="clear">C</button>
+                            <button class="calculator-btn bg-gray-300 hover:bg-gray-400 p-4 text-lg font-medium rounded" data-action="sign">±</button>
+                            <button class="calculator-btn bg-gray-300 hover:bg-gray-400 p-4 text-lg font-medium rounded" data-action="percent">%</button>
+                            <button class="calculator-btn bg-secondary-500 hover:bg-secondary-600 text-white p-4 text-lg font-medium rounded" data-action="divide">÷</button>
+                            
+                            <button class="calculator-btn bg-white hover:bg-gray-50 p-4 text-lg font-medium rounded" data-number="7">7</button>
+                            <button class="calculator-btn bg-white hover:bg-gray-50 p-4 text-lg font-medium rounded" data-number="8">8</button>
+                            <button class="calculator-btn bg-white hover:bg-gray-50 p-4 text-lg font-medium rounded" data-number="9">9</button>
+                            <button class="calculator-btn bg-secondary-500 hover:bg-secondary-600 text-white p-4 text-lg font-medium rounded" data-action="multiply">×</button>
+                            
+                            <button class="calculator-btn bg-white hover:bg-gray-50 p-4 text-lg font-medium rounded" data-number="4">4</button>
+                            <button class="calculator-btn bg-white hover:bg-gray-50 p-4 text-lg font-medium rounded" data-number="5">5</button>
+                            <button class="calculator-btn bg-white hover:bg-gray-50 p-4 text-lg font-medium rounded" data-number="6">6</button>
+                            <button class="calculator-btn bg-secondary-500 hover:bg-secondary-600 text-white p-4 text-lg font-medium rounded" data-action="subtract">−</button>
+                            
+                            <button class="calculator-btn bg-white hover:bg-gray-50 p-4 text-lg font-medium rounded" data-number="1">1</button>
+                            <button class="calculator-btn bg-white hover:bg-gray-50 p-4 text-lg font-medium rounded" data-number="2">2</button>
+                            <button class="calculator-btn bg-white hover:bg-gray-50 p-4 text-lg font-medium rounded" data-number="3">3</button>
+                            <button class="calculator-btn bg-secondary-500 hover:bg-secondary-600 text-white p-4 text-lg font-medium rounded" data-action="add">+</button>
+                            
+                            <button class="calculator-btn bg-white hover:bg-gray-50 p-4 text-lg font-medium rounded col-span-2" data-number="0">0</button>
+                            <button class="calculator-btn bg-white hover:bg-gray-50 p-4 text-lg font-medium rounded" data-action="decimal">.</button>
+                            <button class="calculator-btn bg-primary-500 hover:bg-primary-600 text-white p-4 text-lg font-medium rounded" data-action="equals">=</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notes Tool -->
+                <div id="notes-tool" class="productivity-tool hidden p-6">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-medium text-textPrimary">Notes</h3>
+                        <button class="bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg text-sm font-medium"
+                                data-event="click:createNote">
+                            <span class="material-icons text-sm mr-1">add</span>
+                            New Note
+                        </button>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- @MAP: notes.map(note => ( -->
+                        <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 hover:shadow-material-1 transition-shadow" data-mock="true">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-medium text-textPrimary" data-bind="note.title">Meeting Notes</h4>
+                                <button class="text-textSecondary hover:text-red-500">
+                                    <span class="material-icons text-sm">delete</span>
+                                </button>
+                            </div>
+                            <p class="text-textSecondary text-sm mb-3" data-bind="note.content">Discussed project timeline and key deliverables for Q4...</p>
+                            <div class="text-textSecondary text-xs" data-bind="note.timestamp">Updated 2 hours ago</div>
+                        </div>
+                        
+                        <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 hover:shadow-material-1 transition-shadow" data-mock="true">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-medium text-textPrimary" data-bind="note.title">Ideas</h4>
+                                <button class="text-textSecondary hover:text-red-500">
+                                    <span class="material-icons text-sm">delete</span>
+                                </button>
+                            </div>
+                            <p class="text-textSecondary text-sm mb-3" data-bind="note.content">New feature concepts for the productivity suite...</p>
+                            <div class="text-textSecondary text-xs" data-bind="note.timestamp">Updated yesterday</div>
+                        </div>
+                        
+                        <div class="bg-green-50 border border-green-200 rounded-lg p-4 hover:shadow-material-1 transition-shadow" data-mock="true">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="font-medium text-textPrimary" data-bind="note.title">To Do</h4>
+                                <button class="text-textSecondary hover:text-red-500">
+                                    <span class="material-icons text-sm">delete</span>
+                                </button>
+                            </div>
+                            <p class="text-textSecondary text-sm mb-3" data-bind="note.content">1. Review design mockups
+2. Update documentation
+3. Test new features...</p>
+                            <div class="text-textSecondary text-xs" data-bind="note.timestamp">Updated 3 days ago</div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: ProductivityTab -->
+
+        <!-- @COMPONENT: FilesTab -->
+        <div id="files-tab" class="tab-content hidden">
+            <div class="bg-surface rounded-lg shadow-material-1 p-6">
+                <div class="flex items-center justify-between mb-6">
+                    <h3 class="text-lg font-medium text-textPrimary">File Manager</h3>
+                    <div class="flex items-center space-x-2">
+                        <button class="bg-primary-500 hover:bg-primary-600 text-white px-4 py-2 rounded-lg text-sm font-medium">
+                            <span class="material-icons text-sm mr-1">upload</span>
+                            Upload
+                        </button>
+                        <button class="bg-gray-100 hover:bg-gray-200 text-textPrimary px-4 py-2 rounded-lg text-sm font-medium">
+                            <span class="material-icons text-sm mr-1">create_new_folder</span>
+                            New Folder
+                        </button>
+                    </div>
+                </div>
+
+                <!-- File Navigation -->
+                <div class="flex items-center space-x-2 mb-4 text-sm">
+                    <span class="material-icons text-textSecondary">folder</span>
+                    <span class="text-textSecondary">Documents</span>
+                    <span class="material-icons text-textSecondary">chevron_right</span>
+                    <span class="text-primary-500">My Files</span>
+                </div>
+
+                <!-- Files Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+                    <!-- @MAP: files.map(file => ( -->
+                    <div class="border border-gray-200 rounded-lg p-4 hover:shadow-material-1 transition-shadow cursor-pointer" data-mock="true">
+                        <div class="flex items-center justify-center w-12 h-12 mx-auto mb-3 bg-blue-100 rounded-lg">
+                            <span class="material-icons text-blue-600" data-bind="file.icon">description</span>
+                        </div>
+                        <h4 class="text-sm font-medium text-textPrimary text-center mb-1" data-bind="file.name">Project Proposal.docx</h4>
+                        <p class="text-xs text-textSecondary text-center" data-bind="file.size">2.4 MB</p>
+                        <p class="text-xs text-textSecondary text-center" data-bind="file.modified">Modified 2 days ago</p>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-lg p-4 hover:shadow-material-1 transition-shadow cursor-pointer" data-mock="true">
+                        <div class="flex items-center justify-center w-12 h-12 mx-auto mb-3 bg-green-100 rounded-lg">
+                            <span class="material-icons text-green-600" data-bind="file.icon">table_chart</span>
+                        </div>
+                        <h4 class="text-sm font-medium text-textPrimary text-center mb-1" data-bind="file.name">Budget Analysis.xlsx</h4>
+                        <p class="text-xs text-textSecondary text-center" data-bind="file.size">1.8 MB</p>
+                        <p class="text-xs text-textSecondary text-center" data-bind="file.modified">Modified 1 week ago</p>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-lg p-4 hover:shadow-material-1 transition-shadow cursor-pointer" data-mock="true">
+                        <div class="flex items-center justify-center w-12 h-12 mx-auto mb-3 bg-red-100 rounded-lg">
+                            <span class="material-icons text-red-600" data-bind="file.icon">picture_as_pdf</span>
+                        </div>
+                        <h4 class="text-sm font-medium text-textPrimary text-center mb-1" data-bind="file.name">User Manual.pdf</h4>
+                        <p class="text-xs text-textSecondary text-center" data-bind="file.size">5.2 MB</p>
+                        <p class="text-xs text-textSecondary text-center" data-bind="file.modified">Modified 3 days ago</p>
+                    </div>
+
+                    <div class="border border-gray-200 rounded-lg p-4 hover:shadow-material-1 transition-shadow cursor-pointer" data-mock="true">
+                        <div class="flex items-center justify-center w-12 h-12 mx-auto mb-3 bg-purple-100 rounded-lg">
+                            <span class="material-icons text-purple-600" data-bind="file.icon">folder</span>
+                        </div>
+                        <h4 class="text-sm font-medium text-textPrimary text-center mb-1" data-bind="file.name">Images</h4>
+                        <p class="text-xs text-textSecondary text-center" data-bind="file.size">24 items</p>
+                        <p class="text-xs text-textSecondary text-center" data-bind="file.modified">Modified 5 days ago</p>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: FilesTab -->
+
+    </main>
+
+    <script>
+        (function() {
+            // Tab functionality
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const mobileTabButtons = document.querySelectorAll('.mobile-tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            function showTab(tabName) {
+                // Hide all tab contents
+                tabContents.forEach(content => {
+                    content.classList.add('hidden');
+                });
+
+                // Show selected tab content
+                const selectedTab = document.getElementById(tabName + '-tab');
+                if (selectedTab) {
+                    selectedTab.classList.remove('hidden');
+                }
+
+                // Update button states
+                [...tabButtons, ...mobileTabButtons].forEach(button => {
+                    button.classList.remove('active');
+                    button.classList.remove('text-primary-500');
+                    button.classList.add('text-textSecondary');
+                });
+
+                // Set active button states
+                const activeButtons = document.querySelectorAll(`[data-tab="${tabName}"]`);
+                activeButtons.forEach(button => {
+                    button.classList.add('active');
+                    button.classList.add('text-primary-500');
+                    button.classList.remove('text-textSecondary');
+                });
+            }
+
+            // Desktop tab handling
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabName = button.getAttribute('data-tab');
+                    showTab(tabName);
+                });
+            });
+
+            // Mobile tab handling
+            mobileTabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const tabName = button.getAttribute('data-tab');
+                    showTab(tabName);
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // Mobile menu toggle
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            // Quick access navigation
+            const quickAccessCards = document.querySelectorAll('[data-navigate]');
+            quickAccessCards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const tabName = card.getAttribute('data-navigate');
+                    showTab(tabName);
+                });
+            });
+
+            // Productivity tools tabs
+            const productivityTabButtons = document.querySelectorAll('.productivity-tab-button');
+            const productivityTools = document.querySelectorAll('.productivity-tool');
+
+            productivityTabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const toolName = button.getAttribute('data-tool');
+
+                    // Hide all tools
+                    productivityTools.forEach(tool => {
+                        tool.classList.add('hidden');
+                    });
+
+                    // Show selected tool
+                    const selectedTool = document.getElementById(toolName + '-tool');
+                    if (selectedTool) {
+                        selectedTool.classList.remove('hidden');
+                    }
+
+                    // Update button states
+                    productivityTabButtons.forEach(btn => {
+                        btn.classList.remove('active', 'text-primary-500', 'border-primary-500');
+                        btn.classList.add('text-textSecondary');
+                    });
+
+                    button.classList.add('active', 'text-primary-500', 'border-primary-500');
+                    button.classList.remove('text-textSecondary');
+                });
+            });
+
+            // TODO: Implement search functionality
+            // TODO: Implement calculator logic
+            // TODO: Implement file upload and management
+            // TODO: Implement notes CRUD operations
+            // TODO: Implement browser navigation
+            // TODO: Implement text editor rich text features
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pair - Cool Shot Systems</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: {
+                    'roboto': ['Roboto', 'sans-serif'],
+                },
+                colors: {
+                    'primary': '#1976D2',
+                    'primary-dark': '#1565C0',
+                    'secondary': '#424242',
+                    'accent': '#FF5722',
+                    'surface': '#FFFFFF',
+                    'background': '#FAFAFA',
+                }
+            }
+        }
+    };
+    </script>
+    <meta name="theme-color" content="#1976D2">
+    <link rel="manifest" href="/manifest.json">
+</head>
+<body class="font-roboto bg-background text-gray-900">
+    <!-- @COMPONENT: AppShell -->
+    <div class="min-h-screen flex flex-col">
+        <!-- @COMPONENT: TopAppBar -->
+        <header class="bg-primary text-white shadow-md">
+            <div class="container mx-auto px-4">
+                <div class="flex items-center justify-between h-16">
+                    <!-- Logo and Brand -->
+                    <div class="flex items-center space-x-4">
+                        <div class="w-8 h-8 bg-white rounded-full flex items-center justify-center">
+                            <span class="text-primary font-bold text-sm">CS</span>
+                        </div>
+                        <div>
+                            <h1 class="text-xl font-medium">Pair</h1>
+                            <p class="text-xs text-blue-100">Cool Shot Systems</p>
+                        </div>
+                    </div>
+
+                    <!-- User Menu -->
+                    <div class="flex items-center space-x-4">
+                        <!-- Support Button -->
+                        <button class="bg-accent hover:bg-orange-600 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                            <span class="material-icons text-sm mr-1">support_agent</span>
+                            Support
+                        </button>
+
+                        <!-- User Profile -->
+                        <div class="flex items-center space-x-2">
+                            <div class="w-8 h-8 bg-blue-300 rounded-full flex items-center justify-center">
+                                <span class="material-icons text-primary text-sm">person</span>
+                            </div>
+                            <span class="text-sm font-medium" data-bind="user.name" data-mock="true">Heritage Oladoye</span>
+                        </div>
+
+                        <!-- Settings -->
+                        <button class="p-2 hover:bg-primary-dark rounded-lg transition-colors">
+                            <span class="material-icons">settings</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- @END_COMPONENT: TopAppBar -->
+
+        <!-- @COMPONENT: MainNavigation -->
+        <nav class="bg-white border-b border-gray-200 sticky top-16 z-40">
+            <div class="container mx-auto px-4">
+                <div class="flex space-x-8 overflow-x-auto">
+                    <button class="flex items-center space-x-2 py-4 border-b-2 border-primary text-primary font-medium whitespace-nowrap" data-tab="dashboard">
+                        <span class="material-icons text-sm">dashboard</span>
+                        <span>Dashboard</span>
+                    </button>
+                    <button class="flex items-center space-x-2 py-4 border-b-2 border-transparent text-gray-600 hover:text-gray-900 font-medium whitespace-nowrap" data-tab="browser">
+                        <span class="material-icons text-sm">public</span>
+                        <span>Browser</span>
+                    </button>
+                    <button class="flex items-center space-x-2 py-4 border-b-2 border-transparent text-gray-600 hover:text-gray-900 font-medium whitespace-nowrap" data-tab="forms">
+                        <span class="material-icons text-sm">description</span>
+                        <span>Forms</span>
+                    </button>
+                    <button class="flex items-center space-x-2 py-4 border-b-2 border-transparent text-gray-600 hover:text-gray-900 font-medium whitespace-nowrap" data-tab="passwords">
+                        <span class="material-icons text-sm">lock</span>
+                        <span>Passwords</span>
+                    </button>
+                    <button class="flex items-center space-x-2 py-4 border-b-2 border-transparent text-gray-600 hover:text-gray-900 font-medium whitespace-nowrap" data-tab="productivity">
+                        <span class="material-icons text-sm">work</span>
+                        <span>Productivity</span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+        <!-- @END_COMPONENT: MainNavigation -->
+
+        <!-- @COMPONENT: MainContent -->
+        <main class="flex-1 container mx-auto px-4 py-8">
+            
+            <!-- @COMPONENT: DashboardView [active by default] -->
+            <div id="dashboard-view" class="tab-content">
+                <!-- Welcome Section -->
+                <div class="bg-gradient-to-r from-primary to-primary-dark text-white rounded-xl p-8 mb-8 shadow-lg">
+                    <h2 class="text-3xl font-bold mb-2" data-mock="true">Welcome back, Heritage!</h2>
+                    <p class="text-blue-100 text-lg">Your all-in-one productivity platform</p>
+                </div>
+
+                <!-- Quick Actions Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
+                    <!-- Browser Quick Access -->
+                    <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden group">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <span class="material-icons text-green-600 text-2xl">public</span>
+                                </div>
+                                <span class="material-icons text-gray-400 group-hover:text-primary transition-colors">arrow_forward</span>
+                            </div>
+                            <h3 class="font-semibold text-lg mb-2">Web Browser</h3>
+                            <p class="text-gray-600 text-sm">Browse the web with integrated tools</p>
+                            <div class="mt-4 text-xs text-gray-500" data-mock="true">12 bookmarks • 4 recent searches</div>
+                        </div>
+                    </div>
+
+                    <!-- Form Builder -->
+                    <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden group">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <span class="material-icons text-blue-600 text-2xl">description</span>
+                                </div>
+                                <span class="material-icons text-gray-400 group-hover:text-primary transition-colors">arrow_forward</span>
+                            </div>
+                            <h3 class="font-semibold text-lg mb-2">Form Builder</h3>
+                            <p class="text-gray-600 text-sm">Create dynamic forms with ease</p>
+                            <div class="mt-4 text-xs text-gray-500" data-mock="true">3 forms created • 47 responses</div>
+                        </div>
+                    </div>
+
+                    <!-- Password Manager -->
+                    <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden group">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                                    <span class="material-icons text-red-600 text-2xl">lock</span>
+                                </div>
+                                <span class="material-icons text-gray-400 group-hover:text-primary transition-colors">arrow_forward</span>
+                            </div>
+                            <h3 class="font-semibold text-lg mb-2">Password Manager</h3>
+                            <p class="text-gray-600 text-sm">Secure password storage & auto-fill</p>
+                            <div class="mt-4 text-xs text-gray-500" data-mock="true">23 passwords • Last sync: 2 min ago</div>
+                        </div>
+                    </div>
+
+                    <!-- Productivity Suite -->
+                    <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden group">
+                        <div class="p-6">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                    <span class="material-icons text-purple-600 text-2xl">work</span>
+                                </div>
+                                <span class="material-icons text-gray-400 group-hover:text-primary transition-colors">arrow_forward</span>
+                            </div>
+                            <h3 class="font-semibold text-lg mb-2">Productivity Tools</h3>
+                            <p class="text-gray-600 text-sm">Text editor, calculator & notes</p>
+                            <div class="mt-4 text-xs text-gray-500" data-mock="true">5 documents • 12 notes</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity & Stats -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Recent Activity -->
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h3 class="text-xl font-semibold mb-6">Recent Activity</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start space-x-3" data-mock="true">
+                                <div class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <span class="material-icons text-green-600 text-sm">public</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-medium">Searched for "React components"</p>
+                                    <p class="text-gray-500 text-sm">2 minutes ago</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3" data-mock="true">
+                                <div class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <span class="material-icons text-blue-600 text-sm">description</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-medium">Created "Customer Feedback Form"</p>
+                                    <p class="text-gray-500 text-sm">1 hour ago</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start space-x-3" data-mock="true">
+                                <div class="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <span class="material-icons text-red-600 text-sm">lock</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-medium">Updated GitHub password</p>
+                                    <p class="text-gray-500 text-sm">3 hours ago</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h3 class="text-xl font-semibold mb-6">Your Statistics</h3>
+                        <div class="space-y-6">
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-600">Bookmarks</span>
+                                    <span class="font-semibold" data-mock="true">42</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-primary h-2 rounded-full" style="width: 84%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-600">Saved Passwords</span>
+                                    <span class="font-semibold" data-mock="true">23</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-green-500 h-2 rounded-full" style="width: 46%"></div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex justify-between mb-2">
+                                    <span class="text-gray-600">Forms Created</span>
+                                    <span class="font-semibold" data-mock="true">8</span>
+                                </div>
+                                <div class="w-full bg-gray-200 rounded-full h-2">
+                                    <div class="bg-blue-500 h-2 rounded-full" style="width: 32%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: DashboardView -->
+
+            <!-- @COMPONENT: BrowserView [hidden by default] -->
+            <div id="browser-view" class="tab-content hidden">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+                    <!-- Browser Chrome -->
+                    <div class="bg-gray-100 border-b border-gray-200 p-4">
+                        <div class="flex items-center space-x-3">
+                            <!-- Navigation Controls -->
+                            <div class="flex space-x-2">
+                                <button class="w-8 h-8 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center">
+                                    <span class="material-icons text-gray-600 text-sm">arrow_back</span>
+                                </button>
+                                <button class="w-8 h-8 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center">
+                                    <span class="material-icons text-gray-600 text-sm">arrow_forward</span>
+                                </button>
+                                <button class="w-8 h-8 rounded-full bg-gray-200 hover:bg-gray-300 flex items-center justify-center">
+                                    <span class="material-icons text-gray-600 text-sm">refresh</span>
+                                </button>
+                            </div>
+
+                            <!-- Address Bar -->
+                            <div class="flex-1 bg-white rounded-lg border border-gray-300 px-4 py-2 flex items-center space-x-3">
+                                <span class="material-icons text-gray-400 text-sm">lock</span>
+                                <input type="text" placeholder="Search or type a URL" class="flex-1 outline-none" data-mock="true" value="https://google.com">
+                            </div>
+
+                            <!-- Browser Actions -->
+                            <div class="flex space-x-2">
+                                <button class="p-2 hover:bg-gray-200 rounded-lg">
+                                    <span class="material-icons text-gray-600">bookmark_border</span>
+                                </button>
+                                <button class="p-2 hover:bg-gray-200 rounded-lg">
+                                    <span class="material-icons text-gray-600">more_vert</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Browser Content Area -->
+                    <div class="h-96 bg-white flex items-center justify-center">
+                        <div class="text-center">
+                            <span class="material-icons text-gray-300 text-6xl mb-4">public</span>
+                            <h3 class="text-xl font-medium text-gray-600 mb-2">Browser Content</h3>
+                            <p class="text-gray-500">Web pages will be displayed here</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Search History & Bookmarks -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mt-8">
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h3 class="text-lg font-semibold mb-4">Recent Searches</h3>
+                        <div class="space-y-3" data-mock="true">
+                            <div class="flex items-center space-x-3 p-2 hover:bg-gray-50 rounded-lg">
+                                <span class="material-icons text-gray-400 text-sm">history</span>
+                                <span>React best practices 2024</span>
+                            </div>
+                            <div class="flex items-center space-x-3 p-2 hover:bg-gray-50 rounded-lg">
+                                <span class="material-icons text-gray-400 text-sm">history</span>
+                                <span>Material Design components</span>
+                            </div>
+                            <div class="flex items-center space-x-3 p-2 hover:bg-gray-50 rounded-lg">
+                                <span class="material-icons text-gray-400 text-sm">history</span>
+                                <span>PostgreSQL tutorial</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <h3 class="text-lg font-semibold mb-4">Bookmarks</h3>
+                        <div class="space-y-3" data-mock="true">
+                            <div class="flex items-center space-x-3 p-2 hover:bg-gray-50 rounded-lg">
+                                <span class="material-icons text-gray-400 text-sm">bookmark</span>
+                                <div>
+                                    <div class="font-medium">GitHub</div>
+                                    <div class="text-sm text-gray-500">github.com</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-3 p-2 hover:bg-gray-50 rounded-lg">
+                                <span class="material-icons text-gray-400 text-sm">bookmark</span>
+                                <div>
+                                    <div class="font-medium">Stack Overflow</div>
+                                    <div class="text-sm text-gray-500">stackoverflow.com</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: BrowserView -->
+
+            <!-- @COMPONENT: FormsView [hidden by default] -->
+            <div id="forms-view" class="tab-content hidden">
+                <div class="mb-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold">Form Builder</h2>
+                        <button class="bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-primary-dark transition-colors">
+                            <span class="material-icons text-sm mr-2">add</span>
+                            Create New Form
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Form Templates -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow" data-mock="true">
+                        <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                            <span class="material-icons text-blue-600">poll</span>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Survey Template</h3>
+                        <p class="text-gray-600 text-sm mb-4">Customer satisfaction survey with rating scales</p>
+                        <button class="text-primary font-medium text-sm">Use Template</button>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow" data-mock="true">
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                            <span class="material-icons text-green-600">event</span>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Event Registration</h3>
+                        <p class="text-gray-600 text-sm mb-4">Registration form with payment integration</p>
+                        <button class="text-primary font-medium text-sm">Use Template</button>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition-shadow" data-mock="true">
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                            <span class="material-icons text-purple-600">contact_mail</span>
+                        </div>
+                        <h3 class="font-semibold text-lg mb-2">Contact Form</h3>
+                        <p class="text-gray-600 text-sm mb-4">Simple contact form with file upload</p>
+                        <button class="text-primary font-medium text-sm">Use Template</button>
+                    </div>
+                </div>
+
+                <!-- Recent Forms -->
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <h3 class="text-lg font-semibold mb-6">Your Forms</h3>
+                    <div class="space-y-4" data-mock="true">
+                        <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <span class="material-icons text-blue-600 text-sm">description</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Customer Feedback Survey</h4>
+                                    <p class="text-sm text-gray-500">Created 2 days ago • 47 responses</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                    <span class="material-icons text-gray-600 text-sm">edit</span>
+                                </button>
+                                <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                    <span class="material-icons text-gray-600 text-sm">bar_chart</span>
+                                </button>
+                                <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                    <span class="material-icons text-gray-600 text-sm">more_vert</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <span class="material-icons text-green-600 text-sm">description</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Event Registration Form</h4>
+                                    <p class="text-sm text-gray-500">Created 1 week ago • 23 responses</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                    <span class="material-icons text-gray-600 text-sm">edit</span>
+                                </button>
+                                <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                    <span class="material-icons text-gray-600 text-sm">bar_chart</span>
+                                </button>
+                                <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                    <span class="material-icons text-gray-600 text-sm">more_vert</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: FormsView -->
+
+            <!-- @COMPONENT: PasswordsView [hidden by default] -->
+            <div id="passwords-view" class="tab-content hidden">
+                <div class="mb-8">
+                    <div class="flex items-center justify-between mb-6">
+                        <h2 class="text-2xl font-bold">Password Manager</h2>
+                        <button class="bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-primary-dark transition-colors">
+                            <span class="material-icons text-sm mr-2">add</span>
+                            Add Password
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Security Overview -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <span class="material-icons text-green-600">security</span>
+                            </div>
+                            <span class="text-2xl font-bold text-green-600" data-mock="true">85%</span>
+                        </div>
+                        <h3 class="font-semibold mb-2">Security Score</h3>
+                        <p class="text-gray-600 text-sm">Strong password practices</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                                <span class="material-icons text-red-600">warning</span>
+                            </div>
+                            <span class="text-2xl font-bold text-red-600" data-mock="true">3</span>
+                        </div>
+                        <h3 class="font-semibold mb-2">Weak Passwords</h3>
+                        <p class="text-gray-600 text-sm">Need immediate attention</p>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-md p-6">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <span class="material-icons text-blue-600">sync</span>
+                            </div>
+                            <span class="text-xs text-gray-500" data-mock="true">2 min ago</span>
+                        </div>
+                        <h3 class="font-semibold mb-2">Last Sync</h3>
+                        <p class="text-gray-600 text-sm">All devices synchronized</p>
+                    </div>
+                </div>
+
+                <!-- Password List -->
+                <div class="bg-white rounded-xl shadow-md">
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <h3 class="text-lg font-semibold">Saved Passwords</h3>
+                            <div class="flex items-center space-x-4">
+                                <input type="search" placeholder="Search passwords..." class="px-4 py-2 border border-gray-300 rounded-lg">
+                                <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                    <span class="material-icons text-gray-600">filter_list</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="divide-y divide-gray-200" data-mock="true">
+                        <div class="p-6 hover:bg-gray-50">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <span class="material-icons text-blue-600 text-sm">public</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium">GitHub</h4>
+                                        <p class="text-sm text-gray-500">github.com • Last used 2 days ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Strong</span>
+                                    <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                        <span class="material-icons text-gray-600 text-sm">copy</span>
+                                    </button>
+                                    <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                        <span class="material-icons text-gray-600 text-sm">edit</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 hover:bg-gray-50">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 bg-orange-100 rounded-lg flex items-center justify-center">
+                                        <span class="material-icons text-orange-600 text-sm">shopping_cart</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium">Amazon</h4>
+                                        <p class="text-sm text-gray-500">amazon.com • Last used 1 week ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="px-2 py-1 bg-red-100 text-red-800 text-xs rounded-full">Weak</span>
+                                    <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                        <span class="material-icons text-gray-600 text-sm">copy</span>
+                                    </button>
+                                    <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                        <span class="material-icons text-gray-600 text-sm">edit</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 hover:bg-gray-50">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                        <span class="material-icons text-blue-600 text-sm">business</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-medium">LinkedIn</h4>
+                                        <p class="text-sm text-gray-500">linkedin.com • Last used 3 days ago</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <span class="px-2 py-1 bg-green-100 text-green-800 text-xs rounded-full">Strong</span>
+                                    <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                        <span class="material-icons text-gray-600 text-sm">copy</span>
+                                    </button>
+                                    <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                        <span class="material-icons text-gray-600 text-sm">edit</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: PasswordsView -->
+
+            <!-- @COMPONENT: ProductivityView [hidden by default] -->
+            <div id="productivity-view" class="tab-content hidden">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-6">Productivity Suite</h2>
+                </div>
+
+                <!-- Productivity Tools Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Text Editor -->
+                    <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow overflow-hidden">
+                        <div class="p-6">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                                <span class="material-icons text-blue-600 text-2xl">edit_note</span>
+                            </div>
+                            <h3 class="font-semibold text-lg mb-2">Text Editor</h3>
+                            <p class="text-gray-600 text-sm mb-4">Rich text editing with formatting</p>
+                            <button class="w-full bg-primary text-white py-2 rounded-lg hover:bg-primary-dark transition-colors">
+                                Open Editor
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Calculator -->
+                    <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow overflow-hidden">
+                        <div class="p-6">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                                <span class="material-icons text-green-600 text-2xl">calculate</span>
+                            </div>
+                            <h3 class="font-semibold text-lg mb-2">Calculator</h3>
+                            <p class="text-gray-600 text-sm mb-4">Advanced calculator with history</p>
+                            <button class="w-full bg-primary text-white py-2 rounded-lg hover:bg-primary-dark transition-colors">
+                                Open Calculator
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Notes -->
+                    <div class="bg-white rounded-xl shadow-md hover:shadow-lg transition-shadow overflow-hidden">
+                        <div class="p-6">
+                            <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center mb-4">
+                                <span class="material-icons text-yellow-600 text-2xl">sticky_note_2</span>
+                            </div>
+                            <h3 class="font-semibold text-lg mb-2">Quick Notes</h3>
+                            <p class="text-gray-600 text-sm mb-4">Capture ideas and thoughts</p>
+                            <button class="w-full bg-primary text-white py-2 rounded-lg hover:bg-primary-dark transition-colors">
+                                New Note
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Documents -->
+                <div class="bg-white rounded-xl shadow-md p-6">
+                    <h3 class="text-lg font-semibold mb-6">Recent Documents</h3>
+                    <div class="space-y-4" data-mock="true">
+                        <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <span class="material-icons text-blue-600 text-sm">description</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Project Proposal.txt</h4>
+                                    <p class="text-sm text-gray-500">Modified 1 hour ago</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                    <span class="material-icons text-gray-600 text-sm">edit</span>
+                                </button>
+                                <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                    <span class="material-icons text-gray-600 text-sm">download</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-gray-50">
+                            <div class="flex items-center space-x-4">
+                                <div class="w-10 h-10 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                    <span class="material-icons text-yellow-600 text-sm">sticky_note_2</span>
+                                </div>
+                                <div>
+                                    <h4 class="font-medium">Meeting Notes</h4>
+                                    <p class="text-sm text-gray-500">Modified 2 days ago</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                    <span class="material-icons text-gray-600 text-sm">edit</span>
+                                </button>
+                                <button class="p-2 hover:bg-gray-100 rounded-lg">
+                                    <span class="material-icons text-gray-600 text-sm">download</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: ProductivityView -->
+
+        </main>
+        <!-- @END_COMPONENT: MainContent -->
+
+        <!-- @COMPONENT: SupportFAB -->
+        <div class="fixed bottom-6 right-6 z-50">
+            <button class="w-14 h-14 bg-accent hover:bg-orange-600 text-white rounded-full shadow-lg hover:shadow-xl transition-all duration-300 flex items-center justify-center" id="support-fab">
+                <span class="material-icons">support_agent</span>
+            </button>
+        </div>
+        <!-- @END_COMPONENT: SupportFAB -->
+
+        <!-- @COMPONENT: SupportModal [hidden by default] -->
+        <div id="support-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+            <div class="bg-white rounded-xl shadow-2xl max-w-md w-full">
+                <div class="p-6">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-semibold">Get Support</h3>
+                        <button class="p-2 hover:bg-gray-100 rounded-lg" id="close-support">
+                            <span class="material-icons text-gray-600">close</span>
+                        </button>
+                    </div>
+
+                    <div class="space-y-4">
+                        <a href="https://wa.me/2348075614248" class="flex items-center space-x-4 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <span class="material-icons text-green-600">message</span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">WhatsApp</h4>
+                                <p class="text-sm text-gray-500">+234 807 561 4248</p>
+                            </div>
+                        </a>
+
+                        <a href="https://t.me/2348075614248" class="flex items-center space-x-4 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <span class="material-icons text-blue-600">telegram</span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Telegram</h4>
+                                <p class="text-sm text-gray-500">+234 807 561 4248</p>
+                            </div>
+                        </a>
+
+                        <a href="mailto:oladoyeheritage445@gmail.com" class="flex items-center space-x-4 p-4 border border-gray-200 rounded-lg hover:bg-gray-50 transition-colors">
+                            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+                                <span class="material-icons text-red-600">mail</span>
+                            </div>
+                            <div>
+                                <h4 class="font-medium">Email</h4>
+                                <p class="text-sm text-gray-500">oladoyeheritage445@gmail.com</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: SupportModal -->
+
+    </div>
+    <!-- @END_COMPONENT: AppShell -->
+
+    <script>
+    (function() {
+        // Tab functionality
+        const tabButtons = document.querySelectorAll('[data-tab]');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const targetTab = this.getAttribute('data-tab');
+                
+                // Update button styles
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('border-primary', 'text-primary');
+                    btn.classList.add('border-transparent', 'text-gray-600');
+                });
+                this.classList.add('border-primary', 'text-primary');
+                this.classList.remove('border-transparent', 'text-gray-600');
+
+                // Show/hide content
+                tabContents.forEach(content => {
+                    content.classList.add('hidden');
+                });
+                document.getElementById(targetTab + '-view').classList.remove('hidden');
+            });
+        });
+
+        // Support modal functionality
+        const supportFab = document.getElementById('support-fab');
+        const supportModal = document.getElementById('support-modal');
+        const closeSupportBtn = document.getElementById('close-support');
+
+        supportFab.addEventListener('click', function() {
+            supportModal.classList.remove('hidden');
+        });
+
+        closeSupportBtn.addEventListener('click', function() {
+            supportModal.classList.add('hidden');
+        });
+
+        // Close modal when clicking outside
+        supportModal.addEventListener('click', function(e) {
+            if (e.target === supportModal) {
+                supportModal.classList.add('hidden');
+            }
+        });
+
+        // TODO: Implement business logic for:
+        // - User authentication with Replit Auth
+        // - Database operations for user data
+        // - Password encryption and storage
+        // - Form builder functionality
+        // - Browser session management
+        // - File operations and sync
+        // - PWA functionality
+    })();
+    </script>
+</body>
+</html>

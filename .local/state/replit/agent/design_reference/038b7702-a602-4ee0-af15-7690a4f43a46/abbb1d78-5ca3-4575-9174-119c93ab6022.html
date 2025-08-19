@@ -1,0 +1,1319 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cool Shot Systems - Productivity Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    primary: '#1976D2',
+                    primaryDark: '#1565C0',
+                    secondary: '#FF5722',
+                    secondaryDark: '#E64A19',
+                    accent: '#4CAF50',
+                    surface: '#FFFFFF',
+                    background: '#FAFAFA',
+                    textPrimary: '#212121',
+                    textSecondary: '#757575',
+                    divider: '#E0E0E0'
+                },
+                fontFamily: {
+                    'roboto': ['Roboto', 'sans-serif'],
+                    'open-sans': ['Open Sans', 'sans-serif']
+                },
+                boxShadow: {
+                    'material-1': '0 1px 3px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.24)',
+                    'material-2': '0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23)',
+                    'material-3': '0 10px 20px rgba(0,0,0,0.19), 0 6px 6px rgba(0,0,0,0.23)',
+                    'material-4': '0 14px 28px rgba(0,0,0,0.25), 0 10px 10px rgba(0,0,0,0.22)'
+                }
+            }
+        }
+    };
+    </script>
+    <meta name="theme-color" content="#1976D2">
+    <link rel="manifest" href="/manifest.json">
+    <style>
+        .material-transition { transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1); }
+        .ripple-effect { position: relative; overflow: hidden; }
+        .ripple-effect:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+        .ripple-effect:active:before {
+            width: 300px;
+            height: 300px;
+        }
+    </style>
+</head>
+<body class="font-roboto bg-background text-textPrimary">
+    <!-- PWA Install Banner -->
+    <div id="pwa-banner" class="hidden fixed top-0 left-0 right-0 bg-primary text-white p-3 z-50 shadow-material-2">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <span class="material-icons">get_app</span>
+                <span class="text-sm font-medium">Install Cool Shot Systems as an app for better experience</span>
+            </div>
+            <div class="flex space-x-2">
+                <button id="pwa-install" class="bg-white text-primary px-4 py-1 rounded text-sm font-medium hover:bg-gray-100 material-transition">Install</button>
+                <button id="pwa-dismiss" class="text-white hover:text-gray-200 material-transition">
+                    <span class="material-icons text-xl">close</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- App Bar -->
+    <header class="bg-surface shadow-material-1 sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo and Brand -->
+                <div class="flex items-center space-x-4">
+                    <div class="w-10 h-10 bg-primary rounded-full flex items-center justify-center">
+                        <span class="material-icons text-white">business</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-primary">Cool Shot Systems</h1>
+                        <p class="text-xs text-textSecondary">Productivity Platform</p>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center space-x-1">
+                    <button data-tab="dashboard" class="tab-btn px-4 py-2 rounded-full text-sm font-medium material-transition bg-primary text-white">
+                        <span class="material-icons text-sm mr-1">dashboard</span>
+                        Dashboard
+                    </button>
+                    <button data-tab="search" class="tab-btn px-4 py-2 rounded-full text-sm font-medium material-transition hover:bg-gray-100">
+                        <span class="material-icons text-sm mr-1">search</span>
+                        Search
+                    </button>
+                    <button data-tab="browser" class="tab-btn px-4 py-2 rounded-full text-sm font-medium material-transition hover:bg-gray-100">
+                        <span class="material-icons text-sm mr-1">web</span>
+                        Browser
+                    </button>
+                    <button data-tab="forms" class="tab-btn px-4 py-2 rounded-full text-sm font-medium material-transition hover:bg-gray-100">
+                        <span class="material-icons text-sm mr-1">assignment</span>
+                        Forms
+                    </button>
+                    <button data-tab="productivity" class="tab-btn px-4 py-2 rounded-full text-sm font-medium material-transition hover:bg-gray-100">
+                        <span class="material-icons text-sm mr-1">work</span>
+                        Tools
+                    </button>
+                    <button data-tab="about" class="tab-btn px-4 py-2 rounded-full text-sm font-medium material-transition hover:bg-gray-100">
+                        <span class="material-icons text-sm mr-1">info</span>
+                        About
+                    </button>
+                </nav>
+
+                <!-- Support and Menu -->
+                <div class="flex items-center space-x-2">
+                    <button id="support-btn" class="p-2 rounded-full hover:bg-gray-100 material-transition">
+                        <span class="material-icons text-primary">support_agent</span>
+                    </button>
+                    <button id="menu-btn" class="md:hidden p-2 rounded-full hover:bg-gray-100 material-transition">
+                        <span class="material-icons">menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation -->
+        <div id="mobile-nav" class="md:hidden hidden border-t border-divider bg-surface">
+            <div class="max-w-6xl mx-auto px-4 py-2">
+                <div class="grid grid-cols-3 gap-2">
+                    <button data-tab="dashboard" class="mobile-tab-btn flex flex-col items-center p-3 rounded-lg material-transition bg-primary text-white">
+                        <span class="material-icons text-lg">dashboard</span>
+                        <span class="text-xs mt-1">Dashboard</span>
+                    </button>
+                    <button data-tab="search" class="mobile-tab-btn flex flex-col items-center p-3 rounded-lg material-transition hover:bg-gray-100">
+                        <span class="material-icons text-lg">search</span>
+                        <span class="text-xs mt-1">Search</span>
+                    </button>
+                    <button data-tab="browser" class="mobile-tab-btn flex flex-col items-center p-3 rounded-lg material-transition hover:bg-gray-100">
+                        <span class="material-icons text-lg">web</span>
+                        <span class="text-xs mt-1">Browser</span>
+                    </button>
+                    <button data-tab="forms" class="mobile-tab-btn flex flex-col items-center p-3 rounded-lg material-transition hover:bg-gray-100">
+                        <span class="material-icons text-lg">assignment</span>
+                        <span class="text-xs mt-1">Forms</span>
+                    </button>
+                    <button data-tab="productivity" class="mobile-tab-btn flex flex-col items-center p-3 rounded-lg material-transition hover:bg-gray-100">
+                        <span class="material-icons text-lg">work</span>
+                        <span class="text-xs mt-1">Tools</span>
+                    </button>
+                    <button data-tab="about" class="mobile-tab-btn flex flex-col items-center p-3 rounded-lg material-transition hover:bg-gray-100">
+                        <span class="material-icons text-lg">info</span>
+                        <span class="text-xs mt-1">About</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-6">
+        <!-- Dashboard Tab -->
+        <div id="dashboard-tab" class="tab-content">
+            <!-- Welcome Section -->
+            <div class="bg-gradient-to-r from-primary to-primaryDark rounded-2xl p-8 mb-8 text-white shadow-material-2">
+                <div class="max-w-3xl">
+                    <h2 class="text-3xl font-bold mb-3">Welcome to Cool Shot Systems</h2>
+                    <p class="text-blue-100 text-lg mb-4">Your comprehensive productivity platform with integrated search, forms, and business tools.</p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">PWA Ready</span>
+                        <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">Cross Platform</span>
+                        <span class="bg-white bg-opacity-20 px-3 py-1 rounded-full text-sm">Professional</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-textSecondary text-sm">Total Searches</p>
+                            <p class="text-2xl font-bold text-primary" data-mock="true">1,247</p>
+                        </div>
+                        <div class="w-12 h-12 bg-primary bg-opacity-10 rounded-full flex items-center justify-center">
+                            <span class="material-icons text-primary">search</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-textSecondary text-sm">Forms Created</p>
+                            <p class="text-2xl font-bold text-secondary" data-mock="true">89</p>
+                        </div>
+                        <div class="w-12 h-12 bg-secondary bg-opacity-10 rounded-full flex items-center justify-center">
+                            <span class="material-icons text-secondary">assignment</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-textSecondary text-sm">Documents</p>
+                            <p class="text-2xl font-bold text-accent" data-mock="true">156</p>
+                        </div>
+                        <div class="w-12 h-12 bg-accent bg-opacity-10 rounded-full flex items-center justify-center">
+                            <span class="material-icons text-accent">description</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-textSecondary text-sm">Active Projects</p>
+                            <p class="text-2xl font-bold text-purple-600" data-mock="true">23</p>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                            <span class="material-icons text-purple-600">folder_open</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tool Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <!-- Search Engine Card -->
+                <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider hover:shadow-material-2 material-transition cursor-pointer" data-tab-trigger="search">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-primary rounded-xl flex items-center justify-center mr-4">
+                            <span class="material-icons text-white">search</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold">Search Engine</h3>
+                            <p class="text-textSecondary text-sm">Integrated web search</p>
+                        </div>
+                    </div>
+                    <p class="text-textSecondary mb-4">Search the web with our integrated search engine. Save bookmarks and view search history.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs bg-primary bg-opacity-10 text-primary px-2 py-1 rounded-full">External APIs</span>
+                        <span class="material-icons text-primary">arrow_forward</span>
+                    </div>
+                </div>
+
+                <!-- Browser Card -->
+                <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider hover:shadow-material-2 material-transition cursor-pointer" data-tab-trigger="browser">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-secondary rounded-xl flex items-center justify-center mr-4">
+                            <span class="material-icons text-white">web</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold">Web Browser</h3>
+                            <p class="text-textSecondary text-sm">Iframe-based viewer</p>
+                        </div>
+                    </div>
+                    <p class="text-textSecondary mb-4">Browse websites within our platform using our iframe-based page viewer with navigation controls.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs bg-secondary bg-opacity-10 text-secondary px-2 py-1 rounded-full">Web Viewer</span>
+                        <span class="material-icons text-secondary">arrow_forward</span>
+                    </div>
+                </div>
+
+                <!-- Forms Card -->
+                <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider hover:shadow-material-2 material-transition cursor-pointer" data-tab-trigger="forms">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-accent rounded-xl flex items-center justify-center mr-4">
+                            <span class="material-icons text-white">assignment</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold">Form Builder</h3>
+                            <p class="text-textSecondary text-sm">Google Forms-like</p>
+                        </div>
+                    </div>
+                    <p class="text-textSecondary mb-4">Create custom forms with drag-and-drop interface. Collect responses and view analytics.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs bg-accent bg-opacity-10 text-accent px-2 py-1 rounded-full">Drag & Drop</span>
+                        <span class="material-icons text-accent">arrow_forward</span>
+                    </div>
+                </div>
+
+                <!-- Productivity Tools Card -->
+                <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider hover:shadow-material-2 material-transition cursor-pointer" data-tab-trigger="productivity">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-purple-600 rounded-xl flex items-center justify-center mr-4">
+                            <span class="material-icons text-white">work</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold">Productivity Suite</h3>
+                            <p class="text-textSecondary text-sm">Text, calc, notes</p>
+                        </div>
+                    </div>
+                    <p class="text-textSecondary mb-4">Complete productivity suite with text editor, calculator, and note-taking capabilities.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs bg-purple-100 text-purple-600 px-2 py-1 rounded-full">Multi-tool</span>
+                        <span class="material-icons text-purple-600">arrow_forward</span>
+                    </div>
+                </div>
+
+                <!-- File Management Card -->
+                <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider hover:shadow-material-2 material-transition cursor-pointer">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-indigo-600 rounded-xl flex items-center justify-center mr-4">
+                            <span class="material-icons text-white">folder</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold">File Manager</h3>
+                            <p class="text-textSecondary text-sm">Document storage</p>
+                        </div>
+                    </div>
+                    <p class="text-textSecondary mb-4">Manage your created documents, forms, and files with our basic file management system.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs bg-indigo-100 text-indigo-600 px-2 py-1 rounded-full">Storage</span>
+                        <span class="material-icons text-indigo-600">arrow_forward</span>
+                    </div>
+                </div>
+
+                <!-- About Card -->
+                <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider hover:shadow-material-2 material-transition cursor-pointer" data-tab-trigger="about">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-orange-600 rounded-xl flex items-center justify-center mr-4">
+                            <span class="material-icons text-white">info</span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-semibold">Company Info</h3>
+                            <p class="text-textSecondary text-sm">About us</p>
+                        </div>
+                    </div>
+                    <p class="text-textSecondary mb-4">Learn about Cool Shot Systems and our CEO Heritage Oladoye. Company mission and vision.</p>
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs bg-orange-100 text-orange-600 px-2 py-1 rounded-full">Company</span>
+                        <span class="material-icons text-orange-600">arrow_forward</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity -->
+            <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider">
+                <h3 class="text-lg font-semibold mb-4">Recent Activity</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center space-x-4" data-mock="true">
+                        <div class="w-10 h-10 bg-primary bg-opacity-10 rounded-full flex items-center justify-center">
+                            <span class="material-icons text-primary text-sm">search</span>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-medium">Search: "web development best practices"</p>
+                            <p class="text-textSecondary text-sm">2 hours ago</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4" data-mock="true">
+                        <div class="w-10 h-10 bg-accent bg-opacity-10 rounded-full flex items-center justify-center">
+                            <span class="material-icons text-accent text-sm">assignment</span>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-medium">Created form: "Customer Feedback Survey"</p>
+                            <p class="text-textSecondary text-sm">5 hours ago</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center space-x-4" data-mock="true">
+                        <div class="w-10 h-10 bg-purple-100 rounded-full flex items-center justify-center">
+                            <span class="material-icons text-purple-600 text-sm">description</span>
+                        </div>
+                        <div class="flex-1">
+                            <p class="font-medium">Edited document: "Project Proposal"</p>
+                            <p class="text-textSecondary text-sm">1 day ago</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Tab -->
+        <div id="search-tab" class="tab-content hidden">
+            <div class="max-w-4xl mx-auto">
+                <!-- Search Header -->
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold mb-3">Search the Web</h2>
+                    <p class="text-textSecondary">Integrated search engine with bookmarks and history</p>
+                </div>
+
+                <!-- Search Interface -->
+                <div class="bg-surface rounded-2xl p-8 shadow-material-2 mb-8">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div class="flex-1 relative">
+                            <input type="text" placeholder="Search anything..." class="w-full p-4 pl-12 pr-4 rounded-xl border border-divider focus:border-primary focus:outline-none focus:ring-4 focus:ring-primary focus:ring-opacity-20 material-transition">
+                            <span class="material-icons absolute left-4 top-1/2 transform -translate-y-1/2 text-textSecondary">search</span>
+                        </div>
+                        <button class="bg-primary text-white px-8 py-4 rounded-xl font-medium hover:bg-primaryDark material-transition ripple-effect">
+                            Search
+                        </button>
+                    </div>
+                    
+                    <!-- Search Filters -->
+                    <div class="flex flex-wrap gap-2">
+                        <button class="px-4 py-2 rounded-full border border-divider hover:border-primary hover:text-primary material-transition">All</button>
+                        <button class="px-4 py-2 rounded-full border border-divider hover:border-primary hover:text-primary material-transition">Images</button>
+                        <button class="px-4 py-2 rounded-full border border-divider hover:border-primary hover:text-primary material-transition">Videos</button>
+                        <button class="px-4 py-2 rounded-full border border-divider hover:border-primary hover:text-primary material-transition">News</button>
+                    </div>
+                </div>
+
+                <!-- Search Results -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Results Column -->
+                    <div class="lg:col-span-2">
+                        <h3 class="text-lg font-semibold mb-4">Search Results</h3>
+                        <div class="space-y-6" data-mock="true">
+                            <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider">
+                                <h4 class="text-primary font-medium mb-2">Best Web Development Practices - MDN Docs</h4>
+                                <p class="text-textSecondary text-sm mb-2">developer.mozilla.org</p>
+                                <p class="text-textSecondary">Comprehensive guide to modern web development best practices including performance, accessibility, and security considerations...</p>
+                                <div class="flex items-center space-x-4 mt-3">
+                                    <button class="text-xs text-primary hover:underline">Open</button>
+                                    <button class="text-xs text-textSecondary hover:text-primary">Bookmark</button>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider">
+                                <h4 class="text-primary font-medium mb-2">Web Development Tutorial - Complete Guide</h4>
+                                <p class="text-textSecondary text-sm mb-2">freecodecamp.org</p>
+                                <p class="text-textSecondary">Learn web development from scratch with this comprehensive tutorial covering HTML, CSS, JavaScript, and modern frameworks...</p>
+                                <div class="flex items-center space-x-4 mt-3">
+                                    <button class="text-xs text-primary hover:underline">Open</button>
+                                    <button class="text-xs text-textSecondary hover:text-primary">Bookmark</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="space-y-6">
+                        <!-- Recent Searches -->
+                        <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider">
+                            <h4 class="font-semibold mb-4">Recent Searches</h4>
+                            <div class="space-y-3" data-mock="true">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-textSecondary">web development</span>
+                                    <button class="text-xs text-primary hover:underline">Search</button>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-textSecondary">PWA tutorial</span>
+                                    <button class="text-xs text-primary hover:underline">Search</button>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <span class="text-sm text-textSecondary">material design</span>
+                                    <button class="text-xs text-primary hover:underline">Search</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bookmarks -->
+                        <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider">
+                            <h4 class="font-semibold mb-4">Bookmarks</h4>
+                            <div class="space-y-3" data-mock="true">
+                                <div class="flex items-center space-x-3">
+                                    <span class="material-icons text-sm text-primary">bookmark</span>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium">MDN Web Docs</p>
+                                        <p class="text-xs text-textSecondary">developer.mozilla.org</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3">
+                                    <span class="material-icons text-sm text-primary">bookmark</span>
+                                    <div class="flex-1">
+                                        <p class="text-sm font-medium">Google Fonts</p>
+                                        <p class="text-xs text-textSecondary">fonts.google.com</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Browser Tab -->
+        <div id="browser-tab" class="tab-content hidden">
+            <div class="max-w-6xl mx-auto">
+                <!-- Browser Header -->
+                <div class="text-center mb-6">
+                    <h2 class="text-3xl font-bold mb-3">Web Browser</h2>
+                    <p class="text-textSecondary">Iframe-based web page viewer with navigation controls</p>
+                </div>
+
+                <!-- Browser Interface -->
+                <div class="bg-surface rounded-2xl shadow-material-2 overflow-hidden">
+                    <!-- Browser Controls -->
+                    <div class="bg-gray-50 p-4 border-b border-divider">
+                        <div class="flex items-center space-x-4">
+                            <div class="flex space-x-2">
+                                <button class="w-8 h-8 rounded-full bg-gray-300 hover:bg-gray-400 material-transition flex items-center justify-center">
+                                    <span class="material-icons text-sm">arrow_back</span>
+                                </button>
+                                <button class="w-8 h-8 rounded-full bg-gray-300 hover:bg-gray-400 material-transition flex items-center justify-center">
+                                    <span class="material-icons text-sm">arrow_forward</span>
+                                </button>
+                                <button class="w-8 h-8 rounded-full bg-gray-300 hover:bg-gray-400 material-transition flex items-center justify-center">
+                                    <span class="material-icons text-sm">refresh</span>
+                                </button>
+                            </div>
+                            <div class="flex-1">
+                                <input type="url" placeholder="Enter URL..." class="w-full p-3 rounded-lg border border-divider focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary focus:ring-opacity-20 material-transition">
+                            </div>
+                            <button class="bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-primaryDark material-transition">
+                                Go
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Browser Viewport -->
+                    <div class="relative bg-white" style="height: 600px;">
+                        <div class="absolute inset-0 flex items-center justify-center bg-gray-50">
+                            <div class="text-center">
+                                <span class="material-icons text-6xl text-gray-300 mb-4">web</span>
+                                <p class="text-textSecondary">Enter a URL above to browse websites</p>
+                                <p class="text-xs text-textSecondary mt-2"><!-- iframe will be loaded here based on URL input --></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="mt-8">
+                    <h3 class="text-lg font-semibold mb-4">Quick Links</h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <button class="bg-surface p-4 rounded-xl shadow-material-1 border border-divider hover:shadow-material-2 material-transition text-left">
+                            <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center mb-3">
+                                <span class="material-icons text-blue-600 text-sm">public</span>
+                            </div>
+                            <p class="font-medium text-sm">Google</p>
+                            <p class="text-xs text-textSecondary">google.com</p>
+                        </button>
+                        <button class="bg-surface p-4 rounded-xl shadow-material-1 border border-divider hover:shadow-material-2 material-transition text-left">
+                            <div class="w-8 h-8 bg-orange-100 rounded-lg flex items-center justify-center mb-3">
+                                <span class="material-icons text-orange-600 text-sm">code</span>
+                            </div>
+                            <p class="font-medium text-sm">GitHub</p>
+                            <p class="text-xs text-textSecondary">github.com</p>
+                        </button>
+                        <button class="bg-surface p-4 rounded-xl shadow-material-1 border border-divider hover:shadow-material-2 material-transition text-left">
+                            <div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center mb-3">
+                                <span class="material-icons text-purple-600 text-sm">school</span>
+                            </div>
+                            <p class="font-medium text-sm">MDN Docs</p>
+                            <p class="text-xs text-textSecondary">developer.mozilla.org</p>
+                        </button>
+                        <button class="bg-surface p-4 rounded-xl shadow-material-1 border border-divider hover:shadow-material-2 material-transition text-left">
+                            <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center mb-3">
+                                <span class="material-icons text-green-600 text-sm">article</span>
+                            </div>
+                            <p class="font-medium text-sm">Wikipedia</p>
+                            <p class="text-xs text-textSecondary">wikipedia.org</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Forms Tab -->
+        <div id="forms-tab" class="tab-content hidden">
+            <div class="max-w-6xl mx-auto">
+                <!-- Forms Header -->
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold mb-3">Form Builder</h2>
+                    <p class="text-textSecondary">Create custom forms with drag-and-drop interface</p>
+                </div>
+
+                <!-- Form Builder Interface -->
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+                    <!-- Form Elements Palette -->
+                    <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider">
+                        <h3 class="font-semibold mb-4">Form Elements</h3>
+                        <div class="space-y-3">
+                            <div class="p-3 border border-divider rounded-lg cursor-grab hover:shadow-material-1 material-transition" draggable="true">
+                                <div class="flex items-center space-x-3">
+                                    <span class="material-icons text-primary">text_fields</span>
+                                    <span class="text-sm font-medium">Text Input</span>
+                                </div>
+                            </div>
+                            <div class="p-3 border border-divider rounded-lg cursor-grab hover:shadow-material-1 material-transition" draggable="true">
+                                <div class="flex items-center space-x-3">
+                                    <span class="material-icons text-primary">email</span>
+                                    <span class="text-sm font-medium">Email Input</span>
+                                </div>
+                            </div>
+                            <div class="p-3 border border-divider rounded-lg cursor-grab hover:shadow-material-1 material-transition" draggable="true">
+                                <div class="flex items-center space-x-3">
+                                    <span class="material-icons text-primary">radio_button_checked</span>
+                                    <span class="text-sm font-medium">Multiple Choice</span>
+                                </div>
+                            </div>
+                            <div class="p-3 border border-divider rounded-lg cursor-grab hover:shadow-material-1 material-transition" draggable="true">
+                                <div class="flex items-center space-x-3">
+                                    <span class="material-icons text-primary">check_box</span>
+                                    <span class="text-sm font-medium">Checkboxes</span>
+                                </div>
+                            </div>
+                            <div class="p-3 border border-divider rounded-lg cursor-grab hover:shadow-material-1 material-transition" draggable="true">
+                                <div class="flex items-center space-x-3">
+                                    <span class="material-icons text-primary">arrow_drop_down</span>
+                                    <span class="text-sm font-medium">Dropdown</span>
+                                </div>
+                            </div>
+                            <div class="p-3 border border-divider rounded-lg cursor-grab hover:shadow-material-1 material-transition" draggable="true">
+                                <div class="flex items-center space-x-3">
+                                    <span class="material-icons text-primary">text_snippet</span>
+                                    <span class="text-sm font-medium">Long Answer</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Form Canvas -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider min-h-96">
+                            <!-- Form Header -->
+                            <div class="mb-6 pb-6 border-b border-divider">
+                                <input type="text" placeholder="Untitled Form" class="text-2xl font-bold w-full bg-transparent border-none focus:outline-none focus:ring-0 text-primary">
+                                <input type="text" placeholder="Form description..." class="text-textSecondary w-full bg-transparent border-none focus:outline-none focus:ring-0 mt-2">
+                            </div>
+
+                            <!-- Sample Form Elements -->
+                            <div class="space-y-6" data-mock="true">
+                                <div class="p-4 border border-divider rounded-lg hover:shadow-material-1 material-transition">
+                                    <label class="block text-sm font-medium mb-2">Name *</label>
+                                    <input type="text" placeholder="Your answer" class="w-full p-3 border border-divider rounded-lg focus:border-primary focus:outline-none">
+                                    <div class="flex items-center justify-between mt-2">
+                                        <span class="text-xs text-textSecondary">Required</span>
+                                        <div class="flex space-x-2">
+                                            <button class="text-textSecondary hover:text-primary">
+                                                <span class="material-icons text-sm">edit</span>
+                                            </button>
+                                            <button class="text-textSecondary hover:text-red-600">
+                                                <span class="material-icons text-sm">delete</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="p-4 border border-divider rounded-lg hover:shadow-material-1 material-transition">
+                                    <label class="block text-sm font-medium mb-2">How did you hear about us?</label>
+                                    <div class="space-y-2">
+                                        <label class="flex items-center space-x-2">
+                                            <input type="radio" name="source" class="text-primary">
+                                            <span class="text-sm">Social Media</span>
+                                        </label>
+                                        <label class="flex items-center space-x-2">
+                                            <input type="radio" name="source" class="text-primary">
+                                            <span class="text-sm">Search Engine</span>
+                                        </label>
+                                        <label class="flex items-center space-x-2">
+                                            <input type="radio" name="source" class="text-primary">
+                                            <span class="text-sm">Friend Referral</span>
+                                        </label>
+                                    </div>
+                                    <div class="flex items-center justify-between mt-2">
+                                        <span class="text-xs text-textSecondary">Optional</span>
+                                        <div class="flex space-x-2">
+                                            <button class="text-textSecondary hover:text-primary">
+                                                <span class="material-icons text-sm">edit</span>
+                                            </button>
+                                            <button class="text-textSecondary hover:text-red-600">
+                                                <span class="material-icons text-sm">delete</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Drop Zone -->
+                            <div class="mt-6 p-8 border-2 border-dashed border-divider rounded-lg text-center text-textSecondary">
+                                <span class="material-icons text-4xl mb-2">add</span>
+                                <p>Drag form elements here or click to add</p>
+                            </div>
+                        </div>
+
+                        <!-- Form Actions -->
+                        <div class="flex justify-between items-center mt-6">
+                            <div class="flex space-x-2">
+                                <button class="px-4 py-2 border border-divider rounded-lg hover:bg-gray-50 material-transition">
+                                    <span class="material-icons text-sm mr-1">preview</span>
+                                    Preview
+                                </button>
+                                <button class="px-4 py-2 border border-divider rounded-lg hover:bg-gray-50 material-transition">
+                                    <span class="material-icons text-sm mr-1">share</span>
+                                    Share
+                                </button>
+                            </div>
+                            <button class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-primaryDark material-transition">
+                                <span class="material-icons text-sm mr-1">save</span>
+                                Save Form
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Form Settings -->
+                    <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider">
+                        <h3 class="font-semibold mb-4">Form Settings</h3>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Collect responses</label>
+                                <div class="flex items-center space-x-2">
+                                    <input type="checkbox" checked class="text-primary">
+                                    <span class="text-sm">Accept responses</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Send confirmation</label>
+                                <div class="flex items-center space-x-2">
+                                    <input type="checkbox" class="text-primary">
+                                    <span class="text-sm">Email confirmation</span>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Response limit</label>
+                                <input type="number" placeholder="No limit" class="w-full p-2 border border-divider rounded focus:border-primary focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Quiz mode</label>
+                                <div class="flex items-center space-x-2">
+                                    <input type="checkbox" class="text-primary">
+                                    <span class="text-sm">Make this a quiz</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Form Analytics -->
+                        <div class="mt-6 pt-6 border-t border-divider">
+                            <h4 class="font-semibold mb-3">Response Analytics</h4>
+                            <div class="space-y-3" data-mock="true">
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-textSecondary">Total responses</span>
+                                    <span class="text-sm font-medium">47</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-textSecondary">This week</span>
+                                    <span class="text-sm font-medium">12</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-sm text-textSecondary">Completion rate</span>
+                                    <span class="text-sm font-medium">89%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Existing Forms -->
+                <div class="mt-12">
+                    <h3 class="text-lg font-semibold mb-6">Your Forms</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider hover:shadow-material-2 material-transition" data-mock="true">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h4 class="font-semibold">Customer Feedback</h4>
+                                    <p class="text-textSecondary text-sm">Created 2 days ago</p>
+                                </div>
+                                <span class="material-icons text-textSecondary">more_vert</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-textSecondary">47 responses</p>
+                                    <p class="text-xs text-accent">Active</p>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="text-xs text-primary hover:underline">Edit</button>
+                                    <button class="text-xs text-primary hover:underline">View</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider hover:shadow-material-2 material-transition" data-mock="true">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h4 class="font-semibold">Event Registration</h4>
+                                    <p class="text-textSecondary text-sm">Created 1 week ago</p>
+                                </div>
+                                <span class="material-icons text-textSecondary">more_vert</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-sm text-textSecondary">23 responses</p>
+                                    <p class="text-xs text-orange-600">Closed</p>
+                                </div>
+                                <div class="flex space-x-2">
+                                    <button class="text-xs text-primary hover:underline">Edit</button>
+                                    <button class="text-xs text-primary hover:underline">View</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider hover:shadow-material-2 material-transition cursor-pointer">
+                            <div class="text-center py-8">
+                                <div class="w-16 h-16 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <span class="material-icons text-primary text-2xl">add</span>
+                                </div>
+                                <p class="font-medium">Create New Form</p>
+                                <p class="text-textSecondary text-sm">Start with a blank form</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Productivity Tab -->
+        <div id="productivity-tab" class="tab-content hidden">
+            <div class="max-w-6xl mx-auto">
+                <!-- Productivity Header -->
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold mb-3">Productivity Suite</h2>
+                    <p class="text-textSecondary">Text editor, calculator, and note-taking tools</p>
+                </div>
+
+                <!-- Productivity Tools Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    <!-- Text Editor -->
+                    <div class="lg:col-span-2 bg-surface rounded-xl shadow-material-1 border border-divider">
+                        <div class="p-4 border-b border-divider">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-semibold">Text Editor</h3>
+                                <div class="flex space-x-2">
+                                    <button class="p-2 hover:bg-gray-100 rounded material-transition">
+                                        <span class="material-icons text-sm">save</span>
+                                    </button>
+                                    <button class="p-2 hover:bg-gray-100 rounded material-transition">
+                                        <span class="material-icons text-sm">share</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Toolbar -->
+                            <div class="flex items-center space-x-1 mt-3">
+                                <button class="p-2 hover:bg-gray-100 rounded material-transition">
+                                    <span class="material-icons text-sm">format_bold</span>
+                                </button>
+                                <button class="p-2 hover:bg-gray-100 rounded material-transition">
+                                    <span class="material-icons text-sm">format_italic</span>
+                                </button>
+                                <button class="p-2 hover:bg-gray-100 rounded material-transition">
+                                    <span class="material-icons text-sm">format_underlined</span>
+                                </button>
+                                <div class="w-px h-6 bg-divider"></div>
+                                <button class="p-2 hover:bg-gray-100 rounded material-transition">
+                                    <span class="material-icons text-sm">format_list_bulleted</span>
+                                </button>
+                                <button class="p-2 hover:bg-gray-100 rounded material-transition">
+                                    <span class="material-icons text-sm">format_list_numbered</span>
+                                </button>
+                                <div class="w-px h-6 bg-divider"></div>
+                                <button class="p-2 hover:bg-gray-100 rounded material-transition">
+                                    <span class="material-icons text-sm">link</span>
+                                </button>
+                                <button class="p-2 hover:bg-gray-100 rounded material-transition">
+                                    <span class="material-icons text-sm">image</span>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-4">
+                            <textarea placeholder="Start writing..." class="w-full h-80 resize-none border-none focus:outline-none text-textPrimary" data-mock="true">Welcome to Cool Shot Systems Productivity Suite!
+
+This is a sample document demonstrating our text editor capabilities. You can:
+
+• Format text with bold, italic, and underline
+• Create bulleted and numbered lists
+• Insert links and images
+• Save and share your documents
+
+Our productivity suite is designed to help you work efficiently and collaboratively. Whether you're drafting a business proposal, taking meeting notes, or brainstorming ideas, our tools provide everything you need.
+
+Key Features:
+1. Real-time auto-save
+2. Cloud synchronization
+3. Collaborative editing
+4. Export to multiple formats
+5. Professional templates
+
+Get started by typing your content above!</textarea>
+                        </div>
+                    </div>
+
+                    <!-- Right Sidebar Tools -->
+                    <div class="space-y-6">
+                        <!-- Calculator -->
+                        <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider">
+                            <h3 class="font-semibold mb-4">Calculator</h3>
+                            <div class="mb-4">
+                                <input type="text" value="0" readonly class="w-full p-3 bg-gray-50 border border-divider rounded-lg text-right text-lg font-mono">
+                            </div>
+                            <div class="grid grid-cols-4 gap-2">
+                                <button class="calc-btn p-3 bg-gray-100 hover:bg-gray-200 rounded material-transition font-medium">C</button>
+                                <button class="calc-btn p-3 bg-gray-100 hover:bg-gray-200 rounded material-transition font-medium">±</button>
+                                <button class="calc-btn p-3 bg-gray-100 hover:bg-gray-200 rounded material-transition font-medium">%</button>
+                                <button class="calc-btn p-3 bg-secondary hover:bg-secondaryDark text-white rounded material-transition font-medium">÷</button>
+                                
+                                <button class="calc-btn p-3 bg-surface hover:bg-gray-50 border border-divider rounded material-transition font-medium">7</button>
+                                <button class="calc-btn p-3 bg-surface hover:bg-gray-50 border border-divider rounded material-transition font-medium">8</button>
+                                <button class="calc-btn p-3 bg-surface hover:bg-gray-50 border border-divider rounded material-transition font-medium">9</button>
+                                <button class="calc-btn p-3 bg-secondary hover:bg-secondaryDark text-white rounded material-transition font-medium">×</button>
+                                
+                                <button class="calc-btn p-3 bg-surface hover:bg-gray-50 border border-divider rounded material-transition font-medium">4</button>
+                                <button class="calc-btn p-3 bg-surface hover:bg-gray-50 border border-divider rounded material-transition font-medium">5</button>
+                                <button class="calc-btn p-3 bg-surface hover:bg-gray-50 border border-divider rounded material-transition font-medium">6</button>
+                                <button class="calc-btn p-3 bg-secondary hover:bg-secondaryDark text-white rounded material-transition font-medium">-</button>
+                                
+                                <button class="calc-btn p-3 bg-surface hover:bg-gray-50 border border-divider rounded material-transition font-medium">1</button>
+                                <button class="calc-btn p-3 bg-surface hover:bg-gray-50 border border-divider rounded material-transition font-medium">2</button>
+                                <button class="calc-btn p-3 bg-surface hover:bg-gray-50 border border-divider rounded material-transition font-medium">3</button>
+                                <button class="calc-btn p-3 bg-secondary hover:bg-secondaryDark text-white rounded material-transition font-medium">+</button>
+                                
+                                <button class="calc-btn p-3 bg-surface hover:bg-gray-50 border border-divider rounded material-transition font-medium col-span-2">0</button>
+                                <button class="calc-btn p-3 bg-surface hover:bg-gray-50 border border-divider rounded material-transition font-medium">.</button>
+                                <button class="calc-btn p-3 bg-primary hover:bg-primaryDark text-white rounded material-transition font-medium">=</button>
+                            </div>
+                        </div>
+
+                        <!-- Quick Notes -->
+                        <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider">
+                            <div class="flex items-center justify-between mb-4">
+                                <h3 class="font-semibold">Quick Notes</h3>
+                                <button class="text-primary hover:text-primaryDark material-transition">
+                                    <span class="material-icons text-sm">add</span>
+                                </button>
+                            </div>
+                            <div class="space-y-3" data-mock="true">
+                                <div class="p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                                    <p class="text-sm font-medium">Meeting Notes</p>
+                                    <p class="text-xs text-textSecondary mt-1">Review Q3 performance metrics...</p>
+                                </div>
+                                <div class="p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                                    <p class="text-sm font-medium">Project Ideas</p>
+                                    <p class="text-xs text-textSecondary mt-1">New productivity features to implement...</p>
+                                </div>
+                                <div class="p-3 bg-green-50 border border-green-200 rounded-lg">
+                                    <p class="text-sm font-medium">Important Contacts</p>
+                                    <p class="text-xs text-textSecondary mt-1">Client meeting scheduled for...</p>
+                                </div>
+                            </div>
+                            <button class="w-full mt-3 p-2 border border-dashed border-divider rounded-lg text-textSecondary hover:border-primary hover:text-primary material-transition text-sm">
+                                + Add new note
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Documents -->
+                <div class="mt-12">
+                    <h3 class="text-lg font-semibold mb-6">Recent Documents</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="bg-surface rounded-xl p-4 shadow-material-1 border border-divider hover:shadow-material-2 material-transition cursor-pointer" data-mock="true">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-8 h-8 bg-blue-100 rounded-lg flex items-center justify-center">
+                                    <span class="material-icons text-blue-600 text-sm">description</span>
+                                </div>
+                                <span class="material-icons text-textSecondary text-sm">more_vert</span>
+                            </div>
+                            <h4 class="font-medium mb-1">Project Proposal</h4>
+                            <p class="text-textSecondary text-xs">Modified 2 hours ago</p>
+                        </div>
+
+                        <div class="bg-surface rounded-xl p-4 shadow-material-1 border border-divider hover:shadow-material-2 material-transition cursor-pointer" data-mock="true">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-8 h-8 bg-green-100 rounded-lg flex items-center justify-center">
+                                    <span class="material-icons text-green-600 text-sm">sticky_note_2</span>
+                                </div>
+                                <span class="material-icons text-textSecondary text-sm">more_vert</span>
+                            </div>
+                            <h4 class="font-medium mb-1">Meeting Notes</h4>
+                            <p class="text-textSecondary text-xs">Modified yesterday</p>
+                        </div>
+
+                        <div class="bg-surface rounded-xl p-4 shadow-material-1 border border-divider hover:shadow-material-2 material-transition cursor-pointer" data-mock="true">
+                            <div class="flex items-center justify-between mb-3">
+                                <div class="w-8 h-8 bg-purple-100 rounded-lg flex items-center justify-center">
+                                    <span class="material-icons text-purple-600 text-sm">calculate</span>
+                                </div>
+                                <span class="material-icons text-textSecondary text-sm">more_vert</span>
+                            </div>
+                            <h4 class="font-medium mb-1">Budget Calculations</h4>
+                            <p class="text-textSecondary text-xs">Modified 3 days ago</p>
+                        </div>
+
+                        <div class="bg-surface rounded-xl p-4 shadow-material-1 border border-divider hover:shadow-material-2 material-transition cursor-pointer">
+                            <div class="text-center py-6">
+                                <div class="w-8 h-8 bg-primary bg-opacity-10 rounded-lg flex items-center justify-center mx-auto mb-2">
+                                    <span class="material-icons text-primary text-sm">add</span>
+                                </div>
+                                <p class="text-sm font-medium">New Document</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Tab -->
+        <div id="about-tab" class="tab-content hidden">
+            <div class="max-w-4xl mx-auto">
+                <!-- About Header -->
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold mb-3">About Cool Shot Systems</h2>
+                    <p class="text-textSecondary text-lg">Professional productivity platform designed for modern businesses</p>
+                </div>
+
+                <!-- Company Section -->
+                <div class="bg-surface rounded-2xl p-8 shadow-material-2 mb-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <!-- Company logo placeholder with description -->
+                            <!-- A professional office building with modern glass architecture representing corporate success -->
+                            <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Professional office building representing Cool Shot Systems" class="rounded-xl shadow-lg w-full h-auto" />
+                        </div>
+                        <div>
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-primary rounded-2xl flex items-center justify-center mr-4">
+                                    <span class="material-icons text-white text-2xl">business</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold text-primary">Cool Shot Systems</h3>
+                                    <p class="text-textSecondary">Innovative Technology Solutions</p>
+                                </div>
+                            </div>
+                            <p class="text-textSecondary mb-6">
+                                Cool Shot Systems is a leading technology company dedicated to providing innovative productivity solutions for modern businesses. Our platform combines powerful search capabilities, intuitive form building, and comprehensive productivity tools in one seamless experience.
+                            </p>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <h4 class="font-semibold text-primary mb-2">Our Mission</h4>
+                                    <p class="text-textSecondary text-sm">Empowering businesses with cutting-edge technology solutions that enhance productivity and streamline workflows.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-primary mb-2">Our Vision</h4>
+                                    <p class="text-textSecondary text-sm">To be the premier platform for business productivity, making professional tools accessible to organizations of all sizes.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CEO Section -->
+                <div class="bg-surface rounded-2xl p-8 shadow-material-2 mb-8">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                        <div class="lg:order-2">
+                            <!-- Professional headshot of a successful African business executive in formal attire -->
+                            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" alt="Heritage Oladoye - CEO of Cool Shot Systems" class="rounded-xl shadow-lg w-full h-auto" />
+                        </div>
+                        <div class="lg:order-1">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-secondary rounded-full flex items-center justify-center mr-4">
+                                    <span class="material-icons text-white text-2xl">person</span>
+                                </div>
+                                <div>
+                                    <h3 class="text-2xl font-bold">Heritage Oladoye</h3>
+                                    <p class="text-textSecondary">Chief Executive Officer</p>
+                                </div>
+                            </div>
+                            <p class="text-textSecondary mb-6">
+                                Heritage Oladoye is the visionary founder and CEO of Cool Shot Systems. With extensive experience in technology leadership and business development, Heritage has guided the company to become a trusted partner for businesses seeking innovative productivity solutions.
+                            </p>
+                            <div class="space-y-4">
+                                <div>
+                                    <h4 class="font-semibold text-secondary mb-2">Leadership Philosophy</h4>
+                                    <p class="text-textSecondary text-sm">Focusing on user-centric design and practical solutions that solve real business challenges while maintaining the highest standards of quality and innovation.</p>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-secondary mb-2">Experience</h4>
+                                    <p class="text-textSecondary text-sm">Over a decade of experience in software development, business strategy, and team leadership across various technology sectors.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Features & Values -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider text-center">
+                        <div class="w-16 h-16 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="material-icons text-primary text-2xl">security</span>
+                        </div>
+                        <h3 class="font-semibold mb-3">Security First</h3>
+                        <p class="text-textSecondary text-sm">Enterprise-grade security with data encryption and privacy protection for all your business information.</p>
+                    </div>
+
+                    <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider text-center">
+                        <div class="w-16 h-16 bg-accent bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="material-icons text-accent text-2xl">speed</span>
+                        </div>
+                        <h3 class="font-semibold mb-3">Performance</h3>
+                        <p class="text-textSecondary text-sm">Optimized for speed and efficiency, ensuring smooth operation across all devices and platforms.</p>
+                    </div>
+
+                    <div class="bg-surface rounded-xl p-6 shadow-material-1 border border-divider text-center">
+                        <div class="w-16 h-16 bg-secondary bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="material-icons text-secondary text-2xl">support_agent</span>
+                        </div>
+                        <h3 class="font-semibold mb-3">24/7 Support</h3>
+                        <p class="text-textSecondary text-sm">Dedicated customer support team available around the clock to assist with any questions or issues.</p>
+                    </div>
+                </div>
+
+                <!-- Contact Information -->
+                <div class="bg-gradient-to-r from-primary to-primaryDark rounded-2xl p-8 text-white text-center">
+                    <h3 class="text-2xl font-bold mb-4">Get in Touch</h3>
+                    <p class="text-blue-100 mb-6">Ready to transform your business productivity? Contact our team today.</p>
+                    <div class="flex flex-wrap justify-center gap-4">
+                        <a href="mailto:oladoyeheritage445@gmail.com" class="bg-white bg-opacity-20 hover:bg-opacity-30 px-6 py-3 rounded-xl material-transition flex items-center space-x-2">
+                            <span class="material-icons">email</span>
+                            <span>Email</span>
+                        </a>
+                        <a href="https://wa.me/2348075614248" class="bg-white bg-opacity-20 hover:bg-opacity-30 px-6 py-3 rounded-xl material-transition flex items-center space-x-2">
+                            <span class="material-icons">chat</span>
+                            <span>WhatsApp</span>
+                        </a>
+                        <a href="https://t.me/2348075614248" class="bg-white bg-opacity-20 hover:bg-opacity-30 px-6 py-3 rounded-xl material-transition flex items-center space-x-2">
+                            <span class="material-icons">send</span>
+                            <span>Telegram</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Support Modal -->
+    <div id="support-modal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-surface rounded-2xl p-8 max-w-md w-full shadow-material-4">
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 bg-primary bg-opacity-10 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="material-icons text-primary text-2xl">support_agent</span>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Contact Support</h3>
+                <p class="text-textSecondary">Choose your preferred way to get in touch</p>
+            </div>
+            
+            <div class="space-y-3">
+                <a href="https://wa.me/2348075614248" class="block w-full p-4 border border-divider rounded-xl hover:border-primary hover:bg-primary hover:bg-opacity-5 material-transition">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-green-100 rounded-full flex items-center justify-center">
+                            <span class="material-icons text-green-600">chat</span>
+                        </div>
+                        <div>
+                            <p class="font-medium">WhatsApp</p>
+                            <p class="text-textSecondary text-sm">+234 807 561 4248</p>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="https://t.me/2348075614248" class="block w-full p-4 border border-divider rounded-xl hover:border-primary hover:bg-primary hover:bg-opacity-5 material-transition">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center">
+                            <span class="material-icons text-blue-600">send</span>
+                        </div>
+                        <div>
+                            <p class="font-medium">Telegram</p>
+                            <p class="text-textSecondary text-sm">+234 807 561 4248</p>
+                        </div>
+                    </div>
+                </a>
+                
+                <a href="mailto:oladoyeheritage445@gmail.com" class="block w-full p-4 border border-divider rounded-xl hover:border-primary hover:bg-primary hover:bg-opacity-5 material-transition">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center">
+                            <span class="material-icons text-red-600">email</span>
+                        </div>
+                        <div>
+                            <p class="font-medium">Email</p>
+                            <p class="text-textSecondary text-sm">oladoyeheritage445@gmail.com</p>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            
+            <button id="close-support-modal" class="w-full mt-6 p-3 border border-divider rounded-xl hover:bg-gray-50 material-transition">
+                Close
+            </button>
+        </div>
+    </div>
+
+    <!-- Floating Action Button -->
+    <button id="fab-support" class="fixed bottom-6 right-6 w-14 h-14 bg-primary hover:bg-primaryDark text-white rounded-full shadow-material-3 hover:shadow-material-4 material-transition flex items-center justify-center z-30">
+        <span class="material-icons">support_agent</span>
+    </button>
+
+    <script>
+    (function() {
+        // Tab navigation functionality
+        const tabButtons = document.querySelectorAll('.tab-btn, .mobile-tab-btn, [data-tab-trigger]');
+        const tabContents = document.querySelectorAll('.tab-content');
+        
+        function showTab(tabName) {
+            // Hide all tab contents
+            tabContents.forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Show selected tab content
+            const selectedTab = document.getElementById(tabName + '-tab');
+            if (selectedTab) {
+                selectedTab.classList.remove('hidden');
+            }
+            
+            // Update button states
+            tabButtons.forEach(btn => {
+                if (btn.dataset.tab === tabName || btn.dataset.tabTrigger === tabName) {
+                    if (btn.classList.contains('tab-btn')) {
+                        btn.classList.add('bg-primary', 'text-white');
+                        btn.classList.remove('hover:bg-gray-100');
+                    } else if (btn.classList.contains('mobile-tab-btn')) {
+                        btn.classList.add('bg-primary', 'text-white');
+                        btn.classList.remove('hover:bg-gray-100');
+                    }
+                } else {
+                    if (btn.classList.contains('tab-btn')) {
+                        btn.classList.remove('bg-primary', 'text-white');
+                        btn.classList.add('hover:bg-gray-100');
+                    } else if (btn.classList.contains('mobile-tab-btn')) {
+                        btn.classList.remove('bg-primary', 'text-white');
+                        btn.classList.add('hover:bg-gray-100');
+                    }
+                }
+            });
+        }
+        
+        // Add click event listeners to tab buttons
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const tabName = button.dataset.tab || button.dataset.tabTrigger;
+                if (tabName) {
+                    showTab(tabName);
+                }
+            });
+        });
+        
+        // Mobile menu toggle
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileNav = document.getElementById('mobile-nav');
+        
+        menuBtn.addEventListener('click', () => {
+            mobileNav.classList.toggle('hidden');
+        });
+        
+        // Support modal functionality
+        const supportBtn = document.getElementById('support-btn');
+        const fabSupport = document.getElementById('fab-support');
+        const supportModal = document.getElementById('support-modal');
+        const closeSupportModal = document.getElementById('close-support-modal');
+        
+        function openSupportModal() {
+            supportModal.classList.remove('hidden');
+        }
+        
+        function closeSupportModalFunc() {
+            supportModal.classList.add('hidden');
+        }
+        
+        supportBtn.addEventListener('click', openSupportModal);
+        fabSupport.addEventListener('click', openSupportModal);
+        closeSupportModal.addEventListener('click', closeSupportModalFunc);
+        
+        // Close modal when clicking outside
+        supportModal.addEventListener('click', (e) => {
+            if (e.target === supportModal) {
+                closeSupportModalFunc();
+            }
+        });
+        
+        // PWA functionality
+        let deferredPrompt;
+        const pwaBanner = document.getElementById('pwa-banner');
+        const pwaInstall = document.getElementById('pwa-install');
+        const pwaDismiss = document.getElementById('pwa-dismiss');
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            pwaBanner.classList.remove('hidden');
+        });
+        
+        pwaInstall.addEventListener('click', () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                deferredPrompt.userChoice.then(() => {
+                    deferredPrompt = null;
+                    pwaBanner.classList.add('hidden');
+                });
+            }
+        });
+        
+        pwaDismiss.addEventListener('click', () => {
+            pwaBanner.classList.add('hidden');
+        });
+        
+        // Calculator functionality (basic)
+        const calcButtons = document.querySelectorAll('.calc-btn');
+        const calcDisplay = document.querySelector('input[readonly]');
+        let currentInput = '0';
+        let operator = null;
+        let previousInput = null;
+        
+        // TODO: Implement full calculator functionality with proper expression evaluation
+        calcButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const value = button.textContent;
+                // Basic calculator logic would go here
+                console.log('Calculator button clicked:', value);
+            });
+        });
+        
+        // Initialize with dashboard tab
+        showTab('dashboard');
+    })();
+    </script>
+</body>
+</html>

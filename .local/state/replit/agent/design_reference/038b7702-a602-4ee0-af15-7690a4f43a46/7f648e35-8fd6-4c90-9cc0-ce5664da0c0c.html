@@ -1,0 +1,865 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAIR - Your All-in-One Digital Workspace | Cool Shot Systems</title>
+    <meta name="description" content="PAIR by Cool Shot Systems - Secure browser, password manager, form builder, and productivity suite all in one PWA platform.">
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#1976D2">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="PAIR">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                colors: {
+                    'cool-blue': '#1976D2',
+                    'cool-blue-light': '#42A5F5',
+                    'cool-orange': '#FF7043',
+                    'cool-green': '#66BB6A',
+                    'cool-gray': '#F5F5F5',
+                    'cool-dark': '#212121'
+                },
+                fontFamily: {
+                    'roboto': ['Roboto', 'sans-serif'],
+                    'roboto-slab': ['Roboto Slab', 'serif']
+                },
+                boxShadow: {
+                    'material': '0 2px 4px rgba(0,0,0,0.1), 0 8px 16px rgba(0,0,0,0.1)',
+                    'material-lg': '0 4px 8px rgba(0,0,0,0.12), 0 16px 32px rgba(0,0,0,0.15)'
+                }
+            }
+        }
+    };
+    </script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Roboto+Slab:wght@400;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <style>
+        .ripple {
+            position: relative;
+            overflow: hidden;
+            transform: translate3d(0, 0, 0);
+        }
+        
+        .ripple:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 1%, transparent 1%);
+            background-size: 15000% 15000%;
+            background-position: 50% 50%;
+            transition: background-size 0.6s ease;
+        }
+        
+        .ripple:active:before {
+            background-size: 100% 100%;
+            transition: background-size 0s;
+        }
+        
+        .chrome-tab {
+            background: linear-gradient(to bottom, #f1f3f4 0%, #e8eaed 100%);
+            border-radius: 8px 8px 0 0;
+        }
+        
+        .chrome-tab.active {
+            background: #ffffff;
+        }
+        
+        .floating-action {
+            transition: all 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
+        }
+        
+        .floating-action:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(25, 118, 210, 0.3);
+        }
+    </style>
+</head>
+<body class="font-roboto bg-gray-50 text-cool-dark">
+    <!-- @COMPONENT: Header [navigation and authentication] -->
+    <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo and Brand -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-cool-blue to-cool-blue-light rounded-lg flex items-center justify-center">
+                        <span class="material-icons text-white text-xl">pair</span>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-roboto-slab font-bold text-cool-dark">PAIR</h1>
+                        <p class="text-xs text-gray-500">by Cool Shot Systems</p>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#features" class="text-gray-700 hover:text-cool-blue transition-colors duration-200">Features</a>
+                    <a href="#about" class="text-gray-700 hover:text-cool-blue transition-colors duration-200">About</a>
+                    <a href="#contact" class="text-gray-700 hover:text-cool-blue transition-colors duration-200">Contact</a>
+                </nav>
+                
+                <!-- Auth Buttons -->
+                <div class="flex items-center space-x-3">
+                    <button data-modal="signin" class="ripple px-4 py-2 text-cool-blue hover:bg-blue-50 rounded-md transition-colors duration-200">
+                        Sign In
+                    </button>
+                    <button data-modal="signup" class="ripple bg-cool-blue hover:bg-blue-700 text-white px-6 py-2 rounded-md shadow-material transition-all duration-200">
+                        Get Started
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: Header -->
+
+    <!-- @COMPONENT: Hero Section [main value proposition] -->
+    <section class="bg-gradient-to-br from-cool-blue to-cool-blue-light text-white py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center">
+                <h2 class="text-5xl md:text-6xl font-roboto-slab font-bold mb-6">
+                    Your Digital Workspace,<br>
+                    <span class="text-yellow-200">Reimagined</span>
+                </h2>
+                <p class="text-xl md:text-2xl mb-8 text-blue-100 max-w-3xl mx-auto">
+                    Secure browsing, password management, form building, and productivity tools all in one progressive web app. 
+                    Experience the future of digital productivity.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <button data-modal="signup" class="floating-action bg-white text-cool-blue px-8 py-4 rounded-lg font-semibold text-lg shadow-material-lg hover:shadow-2xl transition-all duration-300">
+                        <span class="material-icons inline-block mr-2">rocket_launch</span>
+                        Start Free Today
+                    </button>
+                    <button class="ripple border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-cool-blue transition-all duration-300">
+                        <span class="material-icons inline-block mr-2">play_circle</span>
+                        Watch Demo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Hero -->
+
+    <!-- @COMPONENT: Browser Preview [chrome-like interface] -->
+    <section class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl font-roboto-slab font-bold text-cool-dark mb-4">Chrome-like Browsing Experience</h3>
+                <p class="text-lg text-gray-600">Familiar interface with powerful security and productivity features built-in</p>
+            </div>
+            
+            <!-- Browser Mockup -->
+            <div class="bg-gray-100 rounded-lg shadow-material-lg overflow-hidden">
+                <!-- Browser Header -->
+                <div class="bg-gray-200 px-4 py-2 flex items-center space-x-2">
+                    <div class="flex space-x-2">
+                        <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                        <div class="w-3 h-3 bg-yellow-500 rounded-full"></div>
+                        <div class="w-3 h-3 bg-green-500 rounded-full"></div>
+                    </div>
+                </div>
+                
+                <!-- Browser Tabs -->
+                <div class="bg-gray-300 px-4 flex space-x-1">
+                    <div class="chrome-tab active px-4 py-2 text-sm flex items-center space-x-2 max-w-xs">
+                        <span class="material-icons text-sm">home</span>
+                        <span class="truncate">PAIR Dashboard</span>
+                        <span class="material-icons text-sm text-gray-500 hover:text-gray-700 cursor-pointer">close</span>
+                    </div>
+                    <div class="chrome-tab px-4 py-2 text-sm flex items-center space-x-2 max-w-xs">
+                        <span class="material-icons text-sm">description</span>
+                        <span class="truncate">New Form</span>
+                        <span class="material-icons text-sm text-gray-500 hover:text-gray-700 cursor-pointer">close</span>
+                    </div>
+                    <button class="p-2 hover:bg-gray-400 rounded-md">
+                        <span class="material-icons text-sm">add</span>
+                    </button>
+                </div>
+                
+                <!-- Address Bar -->
+                <div class="bg-white border-b border-gray-200 px-4 py-3 flex items-center space-x-3">
+                    <div class="flex space-x-2">
+                        <button class="p-2 hover:bg-gray-100 rounded-md">
+                            <span class="material-icons text-gray-600">arrow_back</span>
+                        </button>
+                        <button class="p-2 hover:bg-gray-100 rounded-md">
+                            <span class="material-icons text-gray-600">arrow_forward</span>
+                        </button>
+                        <button class="p-2 hover:bg-gray-100 rounded-md">
+                            <span class="material-icons text-gray-600">refresh</span>
+                        </button>
+                    </div>
+                    <div class="flex-1 bg-gray-50 rounded-full px-4 py-2 flex items-center space-x-3">
+                        <span class="material-icons text-green-600">lock</span>
+                        <span class="text-gray-700">pair.davidcyril.name.ng/dashboard</span>
+                        <span class="material-icons text-gray-400">star_border</span>
+                    </div>
+                    <button class="p-2 hover:bg-gray-100 rounded-md">
+                        <span class="material-icons text-gray-600">more_vert</span>
+                    </button>
+                </div>
+                
+                <!-- Browser Content -->
+                <div class="bg-white p-8 min-h-96">
+                    <!-- Dashboard Preview -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- Quick Actions -->
+                        <div class="bg-gradient-to-br from-cool-blue to-cool-blue-light text-white p-6 rounded-lg">
+                            <h4 class="text-lg font-semibold mb-4">Quick Actions</h4>
+                            <div class="space-y-3">
+                                <button class="w-full text-left flex items-center space-x-3 p-2 hover:bg-white hover:bg-opacity-20 rounded-md transition-colors">
+                                    <span class="material-icons">add_circle</span>
+                                    <span>New Form</span>
+                                </button>
+                                <button class="w-full text-left flex items-center space-x-3 p-2 hover:bg-white hover:bg-opacity-20 rounded-md transition-colors">
+                                    <span class="material-icons">password</span>
+                                    <span>Password Manager</span>
+                                </button>
+                                <button class="w-full text-left flex items-center space-x-3 p-2 hover:bg-white hover:bg-opacity-20 rounded-md transition-colors">
+                                    <span class="material-icons">note_add</span>
+                                    <span>New Note</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Recent Forms -->
+                        <div class="bg-white border border-gray-200 p-6 rounded-lg">
+                            <h4 class="text-lg font-semibold mb-4 text-cool-dark">Recent Forms</h4>
+                            <div class="space-y-3">
+                                <div class="flex items-center space-x-3 p-2 hover:bg-gray-50 rounded-md cursor-pointer">
+                                    <span class="material-icons text-cool-blue">description</span>
+                                    <div>
+                                        <p class="font-medium">Customer Survey</p>
+                                        <p class="text-sm text-gray-500">24 responses</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-3 p-2 hover:bg-gray-50 rounded-md cursor-pointer">
+                                    <span class="material-icons text-cool-blue">poll</span>
+                                    <div>
+                                        <p class="font-medium">Employee Feedback</p>
+                                        <p class="text-sm text-gray-500">12 responses</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Productivity -->
+                        <div class="bg-white border border-gray-200 p-6 rounded-lg">
+                            <h4 class="text-lg font-semibold mb-4 text-cool-dark">Productivity</h4>
+                            <div class="space-y-3">
+                                <button class="w-full text-left flex items-center space-x-3 p-2 hover:bg-gray-50 rounded-md">
+                                    <span class="material-icons text-cool-orange">edit_note</span>
+                                    <span>Text Editor</span>
+                                </button>
+                                <button class="w-full text-left flex items-center space-x-3 p-2 hover:bg-gray-50 rounded-md">
+                                    <span class="material-icons text-cool-green">calculate</span>
+                                    <span>Calculator</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Browser Preview -->
+
+    <!-- @COMPONENT: Features Grid [main features showcase] -->
+    <section id="features" class="py-20 bg-cool-gray">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-roboto-slab font-bold text-cool-dark mb-4">Everything You Need in One Place</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">PAIR combines the best productivity tools with enterprise-grade security</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Secure Browser -->
+                <div class="bg-white p-8 rounded-lg shadow-material hover:shadow-material-lg transition-shadow duration-300">
+                    <div class="w-12 h-12 bg-cool-blue rounded-lg flex items-center justify-center mb-6">
+                        <span class="material-icons text-white text-2xl">security</span>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-4">Secure Browser</h4>
+                    <p class="text-gray-600 mb-4">Chrome-like interface with built-in security features, session management, and seamless browsing experience.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center space-x-2">
+                            <span class="material-icons text-xs text-cool-green">check_circle</span>
+                            <span>Private browsing mode</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="material-icons text-xs text-cool-green">check_circle</span>
+                            <span>Tab management</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="material-icons text-xs text-cool-green">check_circle</span>
+                            <span>Bookmark sync</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Password Manager -->
+                <div class="bg-white p-8 rounded-lg shadow-material hover:shadow-material-lg transition-shadow duration-300">
+                    <div class="w-12 h-12 bg-cool-orange rounded-lg flex items-center justify-center mb-6">
+                        <span class="material-icons text-white text-2xl">password</span>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-4">Password Manager</h4>
+                    <p class="text-gray-600 mb-4">Secure password storage with auto-fill capabilities and encrypted vault protection.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center space-x-2">
+                            <span class="material-icons text-xs text-cool-green">check_circle</span>
+                            <span>bcrypt encryption</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="material-icons text-xs text-cool-green">check_circle</span>
+                            <span>Auto-fill forms</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="material-icons text-xs text-cool-green">check_circle</span>
+                            <span>Password generator</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Form Builder -->
+                <div class="bg-white p-8 rounded-lg shadow-material hover:shadow-material-lg transition-shadow duration-300">
+                    <div class="w-12 h-12 bg-cool-green rounded-lg flex items-center justify-center mb-6">
+                        <span class="material-icons text-white text-2xl">dynamic_form</span>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-4">Form Builder</h4>
+                    <p class="text-gray-600 mb-4">Google Forms-like interface with drag-and-drop functionality and real-time analytics.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center space-x-2">
+                            <span class="material-icons text-xs text-cool-green">check_circle</span>
+                            <span>Drag & drop interface</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="material-icons text-xs text-cool-green">check_circle</span>
+                            <span>Response analytics</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="material-icons text-xs text-cool-green">check_circle</span>
+                            <span>Custom themes</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Productivity Suite -->
+                <div class="bg-white p-8 rounded-lg shadow-material hover:shadow-material-lg transition-shadow duration-300">
+                    <div class="w-12 h-12 bg-purple-600 rounded-lg flex items-center justify-center mb-6">
+                        <span class="material-icons text-white text-2xl">work</span>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-4">Productivity Suite</h4>
+                    <p class="text-gray-600 mb-4">Integrated text editor, calculator, and note-taking tools for seamless workflow.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center space-x-2">
+                            <span class="material-icons text-xs text-cool-green">check_circle</span>
+                            <span>Rich text editor</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="material-icons text-xs text-cool-green">check_circle</span>
+                            <span>Advanced calculator</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="material-icons text-xs text-cool-green">check_circle</span>
+                            <span>Smart notes</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- PWA Features -->
+                <div class="bg-white p-8 rounded-lg shadow-material hover:shadow-material-lg transition-shadow duration-300">
+                    <div class="w-12 h-12 bg-indigo-600 rounded-lg flex items-center justify-center mb-6">
+                        <span class="material-icons text-white text-2xl">install_mobile</span>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-4">Progressive Web App</h4>
+                    <p class="text-gray-600 mb-4">Install like a native app with offline capabilities and cross-device synchronization.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center space-x-2">
+                            <span class="material-icons text-xs text-cool-green">check_circle</span>
+                            <span>Offline access</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="material-icons text-xs text-cool-green">check_circle</span>
+                            <span>Push notifications</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="material-icons text-xs text-cool-green">check_circle</span>
+                            <span>Device sync</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <!-- Search Engine -->
+                <div class="bg-white p-8 rounded-lg shadow-material hover:shadow-material-lg transition-shadow duration-300">
+                    <div class="w-12 h-12 bg-red-600 rounded-lg flex items-center justify-center mb-6">
+                        <span class="material-icons text-white text-2xl">search</span>
+                    </div>
+                    <h4 class="text-xl font-semibold mb-4">Integrated Search</h4>
+                    <p class="text-gray-600 mb-4">Powerful search engine with history tracking and intelligent suggestions.</p>
+                    <ul class="space-y-2 text-sm text-gray-500">
+                        <li class="flex items-center space-x-2">
+                            <span class="material-icons text-xs text-cool-green">check_circle</span>
+                            <span>External API integration</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="material-icons text-xs text-cool-green">check_circle</span>
+                            <span>Search history</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="material-icons text-xs text-cool-green">check_circle</span>
+                            <span>Smart suggestions</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Features -->
+
+    <!-- @COMPONENT: About Section [company and CEO information] -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h3 class="text-4xl font-roboto-slab font-bold text-cool-dark mb-4">About Cool Shot Systems</h3>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Leading the way in innovative digital solutions and productivity tools</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Company Info -->
+                <div>
+                    <h4 class="text-2xl font-roboto-slab font-bold mb-6">Our Mission</h4>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        At Cool Shot Systems, we believe in empowering individuals and businesses with cutting-edge digital tools 
+                        that enhance productivity and security. Our flagship product, PAIR, represents years of innovation in 
+                        creating seamless, integrated experiences for modern digital workflows.
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        We're committed to delivering enterprise-grade security with consumer-friendly interfaces, making 
+                        advanced productivity tools accessible to everyone.
+                    </p>
+                    
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-6">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-cool-blue">10K+</div>
+                            <div class="text-sm text-gray-500">Active Users</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-cool-blue">99.9%</div>
+                            <div class="text-sm text-gray-500">Uptime</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold text-cool-blue">24/7</div>
+                            <div class="text-sm text-gray-500">Support</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CEO Profile -->
+                <div class="bg-gradient-to-br from-cool-blue to-cool-blue-light text-white p-8 rounded-lg shadow-material-lg">
+                    <div class="text-center">
+                        <!-- Professional headshot of a CEO in business attire -->
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=300&h=300" 
+                             alt="Heritage Oladoye, CEO of Cool Shot Systems" 
+                             class="w-32 h-32 rounded-full mx-auto mb-6 border-4 border-white shadow-lg object-cover">
+                        
+                        <h5 class="text-2xl font-roboto-slab font-bold mb-2">Heritage Oladoye</h5>
+                        <p class="text-blue-100 mb-4">Chief Executive Officer</p>
+                        <p class="text-blue-100 leading-relaxed mb-6">
+                            "Our vision is to democratize access to powerful productivity tools while maintaining the highest 
+                            standards of security and user experience. PAIR is just the beginning of what we can achieve together."
+                        </p>
+                        
+                        <!-- Contact Info -->
+                        <div class="space-y-2 text-sm">
+                            <div class="flex items-center justify-center space-x-2">
+                                <span class="material-icons text-sm">email</span>
+                                <span>oladoyeheritage445@gmail.com</span>
+                            </div>
+                            <div class="flex items-center justify-center space-x-2">
+                                <span class="material-icons text-sm">phone</span>
+                                <span>+234 807 561 4248</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: About -->
+
+    <!-- @COMPONENT: CTA Section [call to action] -->
+    <section class="py-20 bg-gradient-to-r from-cool-blue to-cool-blue-light text-white">
+        <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+            <h3 class="text-4xl font-roboto-slab font-bold mb-6">Ready to Transform Your Workflow?</h3>
+            <p class="text-xl mb-8 text-blue-100">Join thousands of users who have already made the switch to PAIR</p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button data-modal="signup" class="floating-action bg-white text-cool-blue px-8 py-4 rounded-lg font-semibold text-lg shadow-material-lg">
+                    <span class="material-icons inline-block mr-2">get_app</span>
+                    Install PAIR Now
+                </button>
+                <button class="ripple border-2 border-white text-white px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white hover:text-cool-blue transition-all duration-300">
+                    <span class="material-icons inline-block mr-2">schedule</span>
+                    Schedule Demo
+                </button>
+            </div>
+            
+            <p class="text-sm text-blue-200 mt-6">Free forever • No credit card required • Install in seconds</p>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: CTA -->
+
+    <!-- @COMPONENT: Footer [comprehensive company information] -->
+    <footer id="contact" class="bg-cool-dark text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                <!-- Company Info -->
+                <div class="lg:col-span-2">
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-12 h-12 bg-gradient-to-br from-cool-blue to-cool-blue-light rounded-lg flex items-center justify-center">
+                            <span class="material-icons text-white text-xl">pair</span>
+                        </div>
+                        <div>
+                            <h5 class="text-2xl font-roboto-slab font-bold">PAIR</h5>
+                            <p class="text-gray-400">by Cool Shot Systems</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300 mb-6 max-w-md">
+                        Empowering productivity through innovative digital solutions. Your secure, all-in-one workspace for 
+                        browsing, password management, form building, and collaboration.
+                    </p>
+                    
+                    <!-- Social Links -->
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-cool-blue transition-colors">
+                            <span class="material-icons">facebook</span>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-cool-blue transition-colors">
+                            <span class="material-icons">alternate_email</span>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-700 rounded-lg flex items-center justify-center hover:bg-cool-blue transition-colors">
+                            <span class="material-icons">business</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h6 class="text-lg font-semibold mb-4">Product</h6>
+                    <ul class="space-y-3">
+                        <li><a href="#features" class="text-gray-300 hover:text-white transition-colors">Features</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Pricing</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Security</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Privacy</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Release Notes</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Support -->
+                <div>
+                    <h6 class="text-lg font-semibold mb-4">Support</h6>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Help Center</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Documentation</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Community</a></li>
+                        <li><a href="#" class="text-gray-300 hover:text-white transition-colors">Status Page</a></li>
+                        <li><a href="#about" class="text-gray-300 hover:text-white transition-colors">About Us</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Contact Information -->
+            <div class="border-t border-gray-700 pt-8 mb-8">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Email -->
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-cool-blue rounded-lg flex items-center justify-center">
+                            <span class="material-icons text-white">email</span>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-400">Email Support</p>
+                            <a href="mailto:oladoyeheritage445@gmail.com" class="text-white hover:text-cool-blue-light transition-colors">
+                                oladoyeheritage445@gmail.com
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- WhatsApp -->
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-green-600 rounded-lg flex items-center justify-center">
+                            <span class="material-icons text-white">chat</span>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-400">WhatsApp</p>
+                            <a href="https://wa.me/2348075614248" class="text-white hover:text-green-400 transition-colors">
+                                +234 807 561 4248
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Telegram -->
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 bg-blue-500 rounded-lg flex items-center justify-center">
+                            <span class="material-icons text-white">send</span>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-400">Telegram</p>
+                            <a href="https://t.me/+2348075614248" class="text-white hover:text-blue-400 transition-colors">
+                                +234 807 561 4248
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bottom Footer -->
+            <div class="border-t border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-gray-400 text-sm mb-4 md:mb-0">
+                    © 2024 Cool Shot Systems. All rights reserved.
+                </p>
+                <div class="flex space-x-6 text-sm">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <!-- @COMPONENT: Authentication Modals [sign in and sign up forms] -->
+    
+    <!-- Sign In Modal -->
+    <div id="signinModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-material-lg max-w-md w-full p-8 relative">
+            <button data-close-modal class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                <span class="material-icons">close</span>
+            </button>
+            
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-gradient-to-br from-cool-blue to-cool-blue-light rounded-lg mx-auto mb-4 flex items-center justify-center">
+                    <span class="material-icons text-white text-2xl">login</span>
+                </div>
+                <h3 class="text-2xl font-roboto-slab font-bold text-cool-dark">Welcome Back</h3>
+                <p class="text-gray-600">Sign in to your PAIR account</p>
+            </div>
+            
+            <form data-mock="true" class="space-y-6">
+                <!-- @FUNCTIONALITY: Email validation and authentication -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                    <input type="email" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cool-blue focus:border-transparent transition-all duration-200" 
+                           placeholder="your@email.com"
+                           data-bind="user.email"
+                           required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cool-blue focus:border-transparent transition-all duration-200" 
+                           placeholder="Enter your password"
+                           data-bind="user.password"
+                           required>
+                </div>
+                
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center">
+                        <input type="checkbox" class="w-4 h-4 text-cool-blue border-gray-300 rounded focus:ring-cool-blue">
+                        <span class="ml-2 text-sm text-gray-600">Remember me</span>
+                    </label>
+                    <a href="#" class="text-sm text-cool-blue hover:text-blue-700">Forgot password?</a>
+                </div>
+                
+                <button type="submit" 
+                        class="w-full bg-cool-blue hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition-colors duration-200 ripple"
+                        data-event="click:handleSignIn">
+                    Sign In
+                </button>
+            </form>
+            
+            <div class="mt-6 text-center">
+                <p class="text-gray-600">Don't have an account? 
+                    <button data-modal="signup" class="text-cool-blue hover:text-blue-700 font-semibold">Sign up</button>
+                </p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Sign Up Modal -->
+    <div id="signupModal" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-lg shadow-material-lg max-w-md w-full p-8 relative">
+            <button data-close-modal class="absolute top-4 right-4 text-gray-400 hover:text-gray-600">
+                <span class="material-icons">close</span>
+            </button>
+            
+            <div class="text-center mb-8">
+                <div class="w-16 h-16 bg-gradient-to-br from-cool-blue to-cool-blue-light rounded-lg mx-auto mb-4 flex items-center justify-center">
+                    <span class="material-icons text-white text-2xl">person_add</span>
+                </div>
+                <h3 class="text-2xl font-roboto-slab font-bold text-cool-dark">Create Account</h3>
+                <p class="text-gray-600">Join PAIR and boost your productivity</p>
+            </div>
+            
+            <form data-mock="true" class="space-y-6">
+                <!-- @FUNCTIONALITY: User registration with email verification -->
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                    <input type="text" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cool-blue focus:border-transparent transition-all duration-200" 
+                           placeholder="John Doe"
+                           data-bind="user.fullName"
+                           required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                    <input type="email" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cool-blue focus:border-transparent transition-all duration-200" 
+                           placeholder="your@email.com"
+                           data-bind="user.email"
+                           required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" 
+                           class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-cool-blue focus:border-transparent transition-all duration-200" 
+                           placeholder="Create a strong password"
+                           data-bind="user.password"
+                           required>
+                    <p class="text-xs text-gray-500 mt-1">Must be at least 8 characters with numbers and symbols</p>
+                </div>
+                
+                <div>
+                    <label class="flex items-center">
+                        <input type="checkbox" class="w-4 h-4 text-cool-blue border-gray-300 rounded focus:ring-cool-blue" required>
+                        <span class="ml-2 text-sm text-gray-600">
+                            I agree to the <a href="#" class="text-cool-blue hover:text-blue-700">Terms of Service</a> 
+                            and <a href="#" class="text-cool-blue hover:text-blue-700">Privacy Policy</a>
+                        </span>
+                    </label>
+                </div>
+                
+                <button type="submit" 
+                        class="w-full bg-cool-blue hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition-colors duration-200 ripple"
+                        data-event="click:handleSignUp">
+                    Create Account
+                </button>
+            </form>
+            
+            <div class="mt-6 text-center">
+                <p class="text-gray-600">Already have an account? 
+                    <button data-modal="signin" class="text-cool-blue hover:text-blue-700 font-semibold">Sign in</button>
+                </p>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: Authentication Modals -->
+
+    <script>
+    // TODO: Implement business logic, API calls, and state management
+    (function() {
+        'use strict';
+        
+        // Modal management
+        const modals = {
+            signin: document.getElementById('signinModal'),
+            signup: document.getElementById('signupModal')
+        };
+        
+        // Show modal function
+        function showModal(modalName) {
+            Object.values(modals).forEach(modal => {
+                if (modal) modal.classList.add('hidden');
+            });
+            
+            if (modals[modalName]) {
+                modals[modalName].classList.remove('hidden');
+                modals[modalName].classList.add('flex');
+            }
+        }
+        
+        // Hide modal function
+        function hideModal() {
+            Object.values(modals).forEach(modal => {
+                if (modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+            });
+        }
+        
+        // Event listeners for modal triggers
+        document.addEventListener('click', function(e) {
+            const modalTrigger = e.target.closest('[data-modal]');
+            const closeModal = e.target.closest('[data-close-modal]');
+            
+            if (modalTrigger) {
+                e.preventDefault();
+                const modalName = modalTrigger.getAttribute('data-modal');
+                showModal(modalName);
+            }
+            
+            if (closeModal) {
+                e.preventDefault();
+                hideModal();
+            }
+            
+            // Close modal when clicking outside
+            if (e.target.classList.contains('bg-black')) {
+                hideModal();
+            }
+        });
+        
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                hideModal();
+            }
+        });
+        
+        // Smooth scrolling for navigation links
+        document.addEventListener('click', function(e) {
+            const link = e.target.closest('a[href^="#"]');
+            if (link) {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }
+        });
+        
+        // Form validation placeholders
+        const forms = document.querySelectorAll('form[data-mock]');
+        forms.forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // TODO: Implement form validation and submission
+                console.log('Form submission would be handled here');
+            });
+        });
+        
+    })();
+    </script>
+</body>
+</html>
